@@ -54,7 +54,7 @@ namespace Ostium
         #region Checking_Updates
         const string RepoOwner = "icaza";
         const string RepoName = "Ostium-Osint-Browser";
-        const string CurrentVersion = "2.0.0";
+        const string CurrentVersion = "2.0.1";
         readonly string GitHubReleaseUpdater = Path.Combine(Application.StartupPath, "GitHubReleaseUpdaterV2");
         readonly string configUpdtPath = Path.Combine(Application.StartupPath, "GitHubReleaseUpdaterV2", "config.json");
         #endregion
@@ -1139,9 +1139,9 @@ namespace Ostium
                             case "NETLOGVIEWER_VAR":
                                 NetLogViewer_Opt_Txt.Text = Convert.ToString(reader.ReadString());
                                 if (!string.IsNullOrEmpty(NetLogViewer_Opt_Txt.Text))
-                                    NetLogViewer_Mnu.Enabled = true;
+                                    OpnNLV_Btn.Enabled = true;
                                 else
-                                    NetLogViewer_Mnu.Enabled = false;
+                                    OpnNLV_Btn.Enabled = false;
                                 break;
                             case "REDLIST_VAR":
                                 Redlist_Txt.Text = Convert.ToString(reader.ReadString());
@@ -2553,7 +2553,7 @@ namespace Ostium
         async void WBrowsefeed_NavigationCompleted(object sender, CoreWebView2NavigationCompletedEventArgs e)
         {
             if (SaveCookies_Chk.Checked)
-                await GetCookie(WBrowse.Source.AbsoluteUri);
+                await GetCookie(WBrowsefeed.Source.AbsoluteUri);
 
             WBrowsefeed_UpdtTitleEvent("Navigation Completed");
         }
@@ -2582,7 +2582,7 @@ namespace Ostium
             if (IsParentLinkEnabled)
             {
                 e.Handled = true; // Force _parent Links
-                WBrowse.CoreWebView2.Navigate(e.Uri);
+                WBrowsefeed.CoreWebView2.Navigate(e.Uri);
             }
         }
 
@@ -4399,7 +4399,7 @@ namespace Ostium
             if (isScriptEnabled)
             {
                 JavaScriptToggle_Btn.Text = "JavaScript Enabled";
-                JavaScriptToggle_Btn.ForeColor = Color.Black;
+                JavaScriptToggle_Btn.ForeColor = Color.White;
             }
             else
             {
@@ -4463,6 +4463,16 @@ namespace Ostium
             await VerifyUPDT(1);
         }
 
+        void ForceLinkParent_Btn_Click(object sender, EventArgs e)
+        {
+            IsParentLinkEnabled = !IsParentLinkEnabled;
+
+            if (IsParentLinkEnabled)
+                ForceLinkParent_Btn.ForeColor = Color.Red;
+            else
+                ForceLinkParent_Btn.ForeColor = Color.White;
+        }
+
         ///
         /// <param name="GoBrowser"></param>
         /// <param name="WebviewRedirect"></param>
@@ -4479,7 +4489,7 @@ namespace Ostium
             OpnFileOpt(AppStart + "credits.txt");
         }
 
-        void CreateBokmark_Btn_Click(object sender, EventArgs e)
+        void CreateBookmark_Btn_Click(object sender, EventArgs e)
         {
             bookmarkletsFrm = new Bookmarklets_Frm();
             bookmarkletsFrm.Show();
@@ -8914,16 +8924,6 @@ namespace Ostium
             {
                 senderror.ErrorLog("Error! AddDataWorkflow: ", ex.ToString(), "Main_Frm", AppStart);
             }
-        }
-
-        void ForceLinkParent_Btn_Click(object sender, EventArgs e)
-        {
-            IsParentLinkEnabled = !IsParentLinkEnabled;
-
-            if (IsParentLinkEnabled)
-                ForceLinkParent_Btn.ForeColor = Color.Red;
-            else
-                ForceLinkParent_Btn.ForeColor = Color.Black;
         }
 
         ///
@@ -14644,6 +14644,7 @@ namespace Ostium
         }
         #endregion
 
+        #region Tools_Links
         void CyberChef_Link_Click(object sender, EventArgs e)
         {
             Tools_Link("https://github.com/gchq/CyberChef");
@@ -14675,6 +14676,7 @@ namespace Ostium
             CtrlTabBrowsx();
             Control_Tab.SelectedIndex = 0;
         }
+        #endregion
     }
 
     public class ProgressForm : Form
