@@ -93,8 +93,13 @@
             width: 1px;
             height: 32px;
             background: var(--border);
-            margin: 0 6px;
+            margin: 0 4px;
             flex-shrink: 0;
+        }
+
+        #toolbar button, #toolbar .btn {
+            padding: 8px 8px;
+            gap: 5px;
         }
 
         button, .btn {
@@ -265,6 +270,38 @@
             }
 
             .board-item.selected .delete-btn {
+                display: flex;
+            }
+
+            .board-item .duplicate-btn {
+                position: absolute;
+                top: -12px;
+                right: 18px;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                background: var(--accent);
+                color: white;
+                border: 2px solid var(--panel-bg);
+                cursor: pointer;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                z-index: 20;
+            }
+
+                .board-item .duplicate-btn:hover {
+                    background: var(--accent-hover);
+                }
+
+                .board-item .duplicate-btn svg {
+                    width: 13px;
+                    height: 13px;
+                    fill: currentColor;
+                }
+
+            .board-item.selected .duplicate-btn {
                 display: flex;
             }
 
@@ -734,6 +771,10 @@
                 <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" /></svg>
                 <span>New Card</span>
             </button>
+            <button id="btn-duplicate" title="Duplicate selected element (Ctrl+D)" aria-label="Duplicate selected element" class="requires-project" disabled>
+                <svg class="icon" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" /></svg>
+                <span>Duplicate</span>
+            </button>
         </div>
         <div class="toolbar-separator"></div>
         <div class="toolbar-group">
@@ -849,6 +890,7 @@
                 <input type="number" id="prop-height" min="60" max="4000" step="1">
             </div>
         </div>
+        <button id="prop-duplicate" class="primary">Duplicate element</button>
         <button id="prop-delete" class="danger">Delete element</button>
         <button id="prop-close">Close</button>
     </div>
@@ -933,6 +975,7 @@
                     const MAX_ITEM_SIZE = 4000;
                     const MAX_IMAGE_UPLOAD_BYTES = 8 * 1024 * 1024; // 8 MB
                     const AUTOSAVE_DELAY_MS = 800;
+                    const DUPLICATE_OFFSET = 24;
                     const ALLOWED_ITEM_TYPES = ['note', 'image', 'generic'];
                     const JSON_FILE_TYPES = [{
                         description: 'Investigation Board Project',
@@ -985,6 +1028,8 @@
                     const btnAddNote = document.getElementById('btn-add-note');
                     const btnAddImage = document.getElementById('btn-add-image');
                     const btnAddGeneric = document.getElementById('btn-add-generic');
+                    const btnDuplicate = document.getElementById('btn-duplicate');
+                    const propDuplicateBtn = document.getElementById('prop-duplicate');
                     const btnSelectTool = document.getElementById('btn-select-tool');
                     const btnPanTool = document.getElementById('btn-pan-tool');
                     const btnLinkMode = document.getElementById('btn-link-mode');
@@ -1216,6 +1261,25 @@
                         }, { passive: false });
                         el.appendChild(deleteBtn);
 
+                        // Duplicate button
+                        const duplicateBtn = document.createElement('button');
+                        duplicateBtn.className = 'duplicate-btn';
+                        duplicateBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" /></svg>';
+                        duplicateBtn.title = 'Duplicate (Ctrl+D)';
+                        duplicateBtn.setAttribute('aria-label', 'Duplicate element');
+                        duplicateBtn.addEventListener('mousedown', (e) => {
+                            if (e.button !== 0) return;
+                            e.stopPropagation();
+                            e.preventDefault();
+                            duplicateItems([item.id]);
+                        });
+                        duplicateBtn.addEventListener('touchstart', (e) => {
+                            e.stopPropagation();
+                            e.preventDefault();
+                            duplicateItems([item.id]);
+                        }, { passive: false });
+                        el.appendChild(duplicateBtn);
+
                         // Link handle
                         const linkHandle = document.createElement('div');
                         linkHandle.className = 'link-handle';
@@ -1292,6 +1356,10 @@
                         updateConnections();
                     }
 
+                    function updateSelectionActionButtons() {
+                        btnDuplicate.disabled = !state.projectName || state.selectedIds.size === 0;
+                    }
+
                     function updateSelectionVisuals() {
                         document.querySelectorAll('.board-item').forEach(el => {
                             const id = el.dataset.id;
@@ -1301,6 +1369,7 @@
                                 el.classList.remove('selected');
                             }
                         });
+                        updateSelectionActionButtons();
                         updatePropertyPanel();
                     }
 
@@ -1316,6 +1385,106 @@
                             updateConnections();
                             markDirty();
                         }
+                    }
+
+                    function duplicateItems(ids) {
+                        if (!state.projectName) return [];
+                        const activeEl = document.activeElement;
+                        if (activeEl && activeEl.isContentEditable) {
+                            activeEl.blur();
+                        }
+
+                        const seen = new Set();
+                        const sources = ids
+                            .filter(id => {
+                                if (seen.has(id)) return false;
+                                seen.add(id);
+                                return true;
+                            })
+                            .map(id => state.items.find(i => i.id === id))
+                            .filter(Boolean);
+
+                        if (sources.length === 0) return [];
+
+                        let offsetX = DUPLICATE_OFFSET;
+                        let offsetY = DUPLICATE_OFFSET;
+                        if (sources.length === 1) {
+                            const src = sources[0];
+                            while (state.items.some(other =>
+                                Math.abs(other.x - (src.x + offsetX)) < 4 &&
+                                Math.abs(other.y - (src.y + offsetY)) < 4
+                            )) {
+                                offsetX += DUPLICATE_OFFSET;
+                                offsetY += DUPLICATE_OFFSET;
+                            }
+                        } else {
+                            while (sources.every(src =>
+                                state.items.some(other =>
+                                    Math.abs(other.x - (src.x + offsetX)) < 4 &&
+                                    Math.abs(other.y - (src.y + offsetY)) < 4
+                                )
+                            )) {
+                                offsetX += DUPLICATE_OFFSET;
+                                offsetY += DUPLICATE_OFFSET;
+                            }
+                        }
+
+                        const idMap = new Map();
+                        const created = [];
+
+                        sources.forEach(src => {
+                            const clonedExtra = src.extra && typeof src.extra === 'object'
+                                ? JSON.parse(JSON.stringify(src.extra))
+                                : {};
+
+                            const newItem = createItem(src.type, src.x + offsetX, src.y + offsetY, {
+                                width: src.width,
+                                height: src.height,
+                                content: src.content,
+                                extra: clonedExtra,
+                                color: src.color,
+                                fontSize: src.fontSize,
+                                textColor: src.textColor,
+                            });
+
+                            if (src.type === 'image' && src._el && src._el.style.backgroundColor && newItem._el) {
+                                newItem._el.style.backgroundColor = src._el.style.backgroundColor;
+                            }
+
+                            idMap.set(src.id, newItem.id);
+                            created.push(newItem);
+                        });
+
+                        if (sources.length > 1) {
+                            const newConnections = [];
+                            state.connections.forEach(conn => {
+                                if (idMap.has(conn.from) && idMap.has(conn.to)) {
+                                    newConnections.push({
+                                        id: generateConnId(),
+                                        from: idMap.get(conn.from),
+                                        to: idMap.get(conn.to),
+                                        label: conn.label || '',
+                                    });
+                                }
+                            });
+                            newConnections.forEach(conn => state.connections.push(conn));
+                        }
+
+                        state.selectedIds.clear();
+                        created.forEach(item => state.selectedIds.add(item.id));
+                        updateSelectionVisuals();
+                        updateConnections();
+                        markDirty();
+                        showToast(created.length === 1 ? 'Element duplicated' : `${created.length} elements duplicated`);
+                        return created;
+                    }
+
+                    function duplicateSelectedItems() {
+                        if (state.selectedIds.size === 0) {
+                            showToast('Select an element to duplicate');
+                            return [];
+                        }
+                        return duplicateItems([...state.selectedIds]);
                     }
 
                     // ==================== INLINE EDITING ====================
@@ -1559,6 +1728,7 @@
                         const selected = getSelectedItems();
                         if (selected.length === 1) {
                             propertyPanel.classList.add('visible');
+                            propDuplicateBtn.textContent = 'Duplicate element';
                             const item = selected[0];
                             if (item.type === 'generic') {
                                 propText.value = `${item.extra.title || ''}\n${item.extra.description || ''}`;
@@ -1584,6 +1754,7 @@
                             }
                         } else if (selected.length > 1) {
                             propertyPanel.classList.add('visible');
+                            propDuplicateBtn.textContent = `Duplicate elements (${selected.length})`;
                             propText.value = `(${selected.length} elements selected)`;
                             propText.disabled = true;
                             propColor.disabled = true;
@@ -1702,6 +1873,10 @@
                             updateItemSize(item);
                             markDirty();
                         }
+                    });
+
+                    propDuplicateBtn.addEventListener('click', () => {
+                        duplicateSelectedItems();
                     });
 
                     document.getElementById('prop-delete').addEventListener('click', () => {
@@ -2176,6 +2351,11 @@
                         genericTitleInput.focus();
                     });
 
+                    btnDuplicate.addEventListener('click', () => {
+                        if (!state.projectName) return;
+                        duplicateSelectedItems();
+                    });
+
                     document.getElementById('generic-cancel').addEventListener('click', () => {
                         modalGeneric.classList.remove('active');
                     });
@@ -2362,6 +2542,7 @@
                         document.querySelectorAll('.requires-project').forEach(btn => {
                             btn.disabled = !active;
                         });
+                        updateSelectionActionButtons();
                         emptyState.classList.toggle('visible', !active);
                     }
 
@@ -2828,6 +3009,12 @@
 
                         if (e.target.matches('input, textarea, [contenteditable="true"]')) return;
                         if (!state.projectName) return;
+
+                        if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'd' || e.key === 'D')) {
+                            e.preventDefault();
+                            duplicateSelectedItems();
+                            return;
+                        }
 
                         switch (e.key) {
                             case 'v':

@@ -355,10 +355,10 @@
             this.CookieValue_Txt = new System.Windows.Forms.TextBox();
             this.CookieName_Txt = new System.Windows.Forms.TextBox();
             this.PanelBkmklt_Pnl = new System.Windows.Forms.Panel();
+            this.Bookmarklet_Lst = new System.Windows.Forms.ListBox();
             this.PanelButtonBkmklt_Pnl = new System.Windows.Forms.Panel();
             this.InjectBkmklt_Btn = new System.Windows.Forms.Button();
             this.ClosePnlBkmklt_Btn = new System.Windows.Forms.Button();
-            this.Bookmarklet_Lst = new System.Windows.Forms.ListBox();
             this.Desc_Lbl = new System.Windows.Forms.Label();
             this.panel28 = new System.Windows.Forms.Panel();
             this.Word_Page_Lst = new System.Windows.Forms.ListBox();
@@ -1420,26 +1420,26 @@
             // OpnBokmark_Btn
             // 
             this.OpnBokmark_Btn.Name = "OpnBokmark_Btn";
-            this.OpnBokmark_Btn.Size = new System.Drawing.Size(141, 22);
+            this.OpnBokmark_Btn.Size = new System.Drawing.Size(180, 22);
             this.OpnBokmark_Btn.Text = "Open";
             this.OpnBokmark_Btn.Click += new System.EventHandler(this.OpnBookmark_Btn_Click);
             // 
             // CreateBookmark_Btn
             // 
             this.CreateBookmark_Btn.Name = "CreateBookmark_Btn";
-            this.CreateBookmark_Btn.Size = new System.Drawing.Size(141, 22);
+            this.CreateBookmark_Btn.Size = new System.Drawing.Size(180, 22);
             this.CreateBookmark_Btn.Text = "Create";
-            this.CreateBookmark_Btn.Click += new System.EventHandler(this.CreateBokmark_Btn_Click);
+            this.CreateBookmark_Btn.Click += new System.EventHandler(this.CreateBookmark_Btn_Click);
             // 
             // toolStripSeparator32
             // 
             this.toolStripSeparator32.Name = "toolStripSeparator32";
-            this.toolStripSeparator32.Size = new System.Drawing.Size(138, 6);
+            this.toolStripSeparator32.Size = new System.Drawing.Size(177, 6);
             // 
             // OpnScriptl_Btn
             // 
             this.OpnScriptl_Btn.Name = "OpnScriptl_Btn";
-            this.OpnScriptl_Btn.Size = new System.Drawing.Size(141, 22);
+            this.OpnScriptl_Btn.Size = new System.Drawing.Size(180, 22);
             this.OpnScriptl_Btn.Text = "File Script JS";
             this.OpnScriptl_Btn.Click += new System.EventHandler(this.OpnScriptl_Btn_Click);
             // 
@@ -1754,33 +1754,33 @@
             // ConfigOBE_Btn
             // 
             this.ConfigOBE_Btn.Name = "ConfigOBE_Btn";
-            this.ConfigOBE_Btn.Size = new System.Drawing.Size(144, 22);
+            this.ConfigOBE_Btn.Size = new System.Drawing.Size(180, 22);
             this.ConfigOBE_Btn.Text = "Config";
             this.ConfigOBE_Btn.Click += new System.EventHandler(this.ConfigOBE_Btn_Click);
             // 
             // StartOBE_Btn
             // 
             this.StartOBE_Btn.Name = "StartOBE_Btn";
-            this.StartOBE_Btn.Size = new System.Drawing.Size(144, 22);
+            this.StartOBE_Btn.Size = new System.Drawing.Size(180, 22);
             this.StartOBE_Btn.Text = "Server Start";
             this.StartOBE_Btn.Click += new System.EventHandler(this.StartOBE_Btn_Click);
             // 
             // LocalhostOBE_Btn
             // 
             this.LocalhostOBE_Btn.Name = "LocalhostOBE_Btn";
-            this.LocalhostOBE_Btn.Size = new System.Drawing.Size(144, 22);
+            this.LocalhostOBE_Btn.Size = new System.Drawing.Size(180, 22);
             this.LocalhostOBE_Btn.Text = "Localhost";
             this.LocalhostOBE_Btn.Click += new System.EventHandler(this.LocalhostOBE_Btn_Click);
             // 
             // toolStripSeparator41
             // 
             this.toolStripSeparator41.Name = "toolStripSeparator41";
-            this.toolStripSeparator41.Size = new System.Drawing.Size(141, 6);
+            this.toolStripSeparator41.Size = new System.Drawing.Size(177, 6);
             // 
             // DenoUpdate_Btn
             // 
             this.DenoUpdate_Btn.Name = "DenoUpdate_Btn";
-            this.DenoUpdate_Btn.Size = new System.Drawing.Size(144, 22);
+            this.DenoUpdate_Btn.Size = new System.Drawing.Size(180, 22);
             this.DenoUpdate_Btn.Text = "Deno Update";
             this.DenoUpdate_Btn.Click += new System.EventHandler(this.DenoUpdate_Btn_Click);
             // 
@@ -3641,8 +3641,8 @@
             // PanelBkmklt_Pnl
             // 
             this.PanelBkmklt_Pnl.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(25)))), ((int)(((byte)(30)))));
-            this.PanelBkmklt_Pnl.Controls.Add(this.PanelButtonBkmklt_Pnl);
             this.PanelBkmklt_Pnl.Controls.Add(this.Bookmarklet_Lst);
+            this.PanelBkmklt_Pnl.Controls.Add(this.PanelButtonBkmklt_Pnl);
             this.PanelBkmklt_Pnl.Controls.Add(this.Desc_Lbl);
             this.PanelBkmklt_Pnl.Controls.Add(this.panel28);
             this.PanelBkmklt_Pnl.Dock = System.Windows.Forms.DockStyle.Right;
@@ -3651,6 +3651,21 @@
             this.PanelBkmklt_Pnl.Size = new System.Drawing.Size(200, 539);
             this.PanelBkmklt_Pnl.TabIndex = 11;
             this.PanelBkmklt_Pnl.Visible = false;
+            // 
+            // Bookmarklet_Lst
+            // 
+            this.Bookmarklet_Lst.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(22)))), ((int)(((byte)(26)))));
+            this.Bookmarklet_Lst.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.Bookmarklet_Lst.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.Bookmarklet_Lst.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Bookmarklet_Lst.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(74)))), ((int)(((byte)(222)))), ((int)(((byte)(128)))));
+            this.Bookmarklet_Lst.FormattingEnabled = true;
+            this.Bookmarklet_Lst.ItemHeight = 15;
+            this.Bookmarklet_Lst.Location = new System.Drawing.Point(0, 104);
+            this.Bookmarklet_Lst.Name = "Bookmarklet_Lst";
+            this.Bookmarklet_Lst.Size = new System.Drawing.Size(200, 407);
+            this.Bookmarklet_Lst.TabIndex = 9;
+            this.Bookmarklet_Lst.SelectedIndexChanged += new System.EventHandler(this.Bookmarklet_Lst_SelectedIndexChanged);
             // 
             // PanelButtonBkmklt_Pnl
             // 
@@ -3699,21 +3714,6 @@
             this.ClosePnlBkmklt_Btn.Text = "Close";
             this.ClosePnlBkmklt_Btn.UseVisualStyleBackColor = false;
             this.ClosePnlBkmklt_Btn.Click += new System.EventHandler(this.ClosePnlBkmklt_Btn_Click);
-            // 
-            // Bookmarklet_Lst
-            // 
-            this.Bookmarklet_Lst.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(22)))), ((int)(((byte)(26)))));
-            this.Bookmarklet_Lst.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.Bookmarklet_Lst.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.Bookmarklet_Lst.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Bookmarklet_Lst.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(74)))), ((int)(((byte)(222)))), ((int)(((byte)(128)))));
-            this.Bookmarklet_Lst.FormattingEnabled = true;
-            this.Bookmarklet_Lst.ItemHeight = 15;
-            this.Bookmarklet_Lst.Location = new System.Drawing.Point(0, 104);
-            this.Bookmarklet_Lst.Name = "Bookmarklet_Lst";
-            this.Bookmarklet_Lst.Size = new System.Drawing.Size(200, 435);
-            this.Bookmarklet_Lst.TabIndex = 9;
-            this.Bookmarklet_Lst.SelectedIndexChanged += new System.EventHandler(this.Bookmarklet_Lst_SelectedIndexChanged);
             // 
             // Desc_Lbl
             // 
@@ -8123,7 +8123,7 @@
             // label46
             // 
             this.label46.AutoSize = true;
-            this.label46.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label46.Cursor = System.Windows.Forms.Cursors.Default;
             this.label46.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label46.ForeColor = System.Drawing.Color.Gray;
             this.label46.Location = new System.Drawing.Point(147, 755);
@@ -8176,7 +8176,7 @@
             // label45
             // 
             this.label45.AutoSize = true;
-            this.label45.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label45.Cursor = System.Windows.Forms.Cursors.Default;
             this.label45.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label45.ForeColor = System.Drawing.Color.Gray;
             this.label45.Location = new System.Drawing.Point(147, 450);
@@ -8188,7 +8188,7 @@
             // label44
             // 
             this.label44.AutoSize = true;
-            this.label44.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label44.Cursor = System.Windows.Forms.Cursors.Default;
             this.label44.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label44.ForeColor = System.Drawing.Color.Gray;
             this.label44.Location = new System.Drawing.Point(147, 807);
@@ -8200,7 +8200,7 @@
             // label43
             // 
             this.label43.AutoSize = true;
-            this.label43.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label43.Cursor = System.Windows.Forms.Cursors.Default;
             this.label43.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label43.ForeColor = System.Drawing.Color.Gray;
             this.label43.Location = new System.Drawing.Point(147, 696);
@@ -8212,7 +8212,7 @@
             // label42
             // 
             this.label42.AutoSize = true;
-            this.label42.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label42.Cursor = System.Windows.Forms.Cursors.Default;
             this.label42.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label42.ForeColor = System.Drawing.Color.Gray;
             this.label42.Location = new System.Drawing.Point(147, 635);
@@ -8224,7 +8224,7 @@
             // label41
             // 
             this.label41.AutoSize = true;
-            this.label41.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label41.Cursor = System.Windows.Forms.Cursors.Default;
             this.label41.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label41.ForeColor = System.Drawing.Color.Gray;
             this.label41.Location = new System.Drawing.Point(147, 574);
@@ -8236,7 +8236,7 @@
             // label38
             // 
             this.label38.AutoSize = true;
-            this.label38.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.label38.Cursor = System.Windows.Forms.Cursors.Default;
             this.label38.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label38.ForeColor = System.Drawing.Color.Gray;
             this.label38.Location = new System.Drawing.Point(147, 513);
