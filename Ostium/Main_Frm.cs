@@ -54,7 +54,7 @@ namespace Ostium
         #region Checking_Updates
         const string RepoOwner = "icaza";
         const string RepoName = "Ostium-Osint-Browser";
-        const string CurrentVersion = "2.0.2";
+        const string CurrentVersion = "2.0.3";
         readonly string GitHubReleaseUpdater = Path.Combine(Application.StartupPath, "GitHubReleaseUpdaterV2");
         readonly string configUpdtPath = Path.Combine(Application.StartupPath, "GitHubReleaseUpdaterV2", "config.json");
         #endregion
@@ -468,7 +468,6 @@ namespace Ostium
             OrderLL_txt.KeyPress += new KeyPressEventHandler(Object_Keypress);
             UrlHome_Opt_Txt.KeyPress += new KeyPressEventHandler(Object_Keypress);
             UrlTradWebPage_Opt_Txt.KeyPress += new KeyPressEventHandler(Object_Keypress);
-            SearchEngine_Opt_Txt.KeyPress += new KeyPressEventHandler(Object_Keypress);
             UserAgent_Opt_Txt.KeyPress += new KeyPressEventHandler(Object_Keypress);
             UserAgentHttp_Opt_Txt.KeyPress += new KeyPressEventHandler(Object_Keypress);
             GoogBot_Opt_Txt.KeyPress += new KeyPressEventHandler(Object_Keypress);
@@ -485,7 +484,6 @@ namespace Ostium
 
             UrlHome_Opt_Txt.DoubleClick += new EventHandler(ClearObject_Keypress);
             UrlTradWebPage_Opt_Txt.DoubleClick += new EventHandler(ClearObject_Keypress);
-            SearchEngine_Opt_Txt.DoubleClick += new EventHandler(ClearObject_Keypress);
             UserAgent_Opt_Txt.DoubleClick += new EventHandler(ClearObject_Keypress);
             UserAgentHttp_Opt_Txt.DoubleClick += new EventHandler(ClearObject_Keypress);
             GoogBot_Opt_Txt.DoubleClick += new EventHandler(ClearObject_Keypress);
@@ -560,7 +558,7 @@ namespace Ostium
             string dbDflt = DB_Default_Opt_Txt.Text;
             string urlHom = UrlHome_Opt_Txt.Text;
             string urlTra = UrlTradWebPage_Opt_Txt.Text;
-            string Search = SearchEngine_Opt_Txt.Text;
+            string Search = SearchEngine_Opt_Cbx.Text;
             string UsrAgt = UserAgent_Opt_Txt.Text;
             string UsrHtt = UserAgentHttp_Opt_Txt.Text;
             string GoogBo = GoogBot_Opt_Txt.Text;
@@ -1080,7 +1078,7 @@ namespace Ostium
                                 break;
                             case "URL_DEFAUT_WSEARCH_VAR":
                                 Class_Var.URL_DEFAUT_WSEARCH = reader.ReadString();
-                                SearchEngine_Opt_Txt.Text = Class_Var.URL_DEFAUT_WSEARCH;
+                                SearchEngine_Opt_Cbx.Text = Class_Var.URL_DEFAUT_WSEARCH;
                                 break;
                             case "URL_USER_AGENT_VAR":
                                 Class_Var.URL_USER_AGENT = reader.ReadString();
@@ -1199,18 +1197,16 @@ namespace Ostium
 
         void LoadAdditionalFiles()
         {
-            RFU(Path.Combine(AppStart, "SDelete_cmd", "_Install_SecureDelete_ContextMenu.bat"),
-                Path.Combine(AppStart, "SDelete_cmd", "Install_SecureDelete_ContextMenu.bat"));
-            RFU(Path.Combine(AppStart, "SDelete_cmd", "_SDelete_cmd.bat"),
-                Path.Combine(AppStart, "SDelete_cmd", "SDelete_cmd.bat"));
-
+            RFU(Path.Combine(AppStart, "SDelete_cmd", "_Install_SecureDelete_ContextMenu.bat"), Path.Combine(AppStart, "SDelete_cmd", "Install_SecureDelete_ContextMenu.bat"));
+            RFU(Path.Combine(AppStart, "SDelete_cmd", "_SDelete_cmd.bat"), Path.Combine(AppStart, "SDelete_cmd", "SDelete_cmd.bat"));
+            RFU(Path.Combine(AppStart, "Messis", "config.example.js"), Path.Combine(AppStart, "Messis", "config.js"));
+            RFU(Path.Combine(AppStart, "_Start_Secure_Container.bat"), Path.Combine(AppStart, "Start_Secure_Container.bat"));
             RFU(Path.Combine(FileDir, "_gdork.txt"), Path.Combine(FileDir, "gdork.txt"));
             RFU(Path.Combine(FileDir, "_url.txt"), Path.Combine(FileDir, "url.txt"));
             RFU(Path.Combine(FileDir, "grp-frm", "_grp_frm_url_opn.txt"), Path.Combine(FileDir, "grp-frm", "grp_frm_url_opn.txt"));
             RFU(Path.Combine(FileDir, "url-constructor", "_construct_url.txt"), Path.Combine(FileDir, "url-constructor", "construct_url.txt"));
             RFU(Path.Combine(FileDir, "url-constructor", "_search-images.txt"), Path.Combine(FileDir, "url-constructor", "search-images.txt"));
-
-            RFU(Path.Combine(AppStart, "_Start_Secure_Container.bat"), Path.Combine(AppStart, "Start_Secure_Container.bat"));
+            RFU(Path.Combine(FileDir, "_search_engine.conf"), Path.Combine(FileDir, "search_engine.conf"));
 
             if (File.Exists(Path.Combine(FileDir, "url.txt")))
             {
@@ -1249,12 +1245,10 @@ namespace Ostium
             loadfiledir.LoadFileDirectory(WorkflowModel, "txt", "lst", ModelList_Lst);
             loadfiledir.LoadFileDirectory(Path.Combine(Scripts, "scriptsl"), "js", "splitb", TtsButton_Sts);
 
-            if (!File.Exists(Path.Combine(AppStart, "Messis", "config.js")))
+            if (File.Exists(Path.Combine(FileDir, "search_engine.conf")))
             {
-                if (File.Exists(Path.Combine(AppStart, "Messis", "config.example.js")))
-                {
-                    RFU(Path.Combine(AppStart, "Messis", "config.example.js"), Path.Combine(AppStart, "Messis", "config.js"));
-                }
+                SearchEngine_Opt_Cbx.Items.Clear();
+                SearchEngine_Opt_Cbx.Items.AddRange(File.ReadAllLines(Path.Combine(FileDir, "search_engine.conf")));
             }
         }
 

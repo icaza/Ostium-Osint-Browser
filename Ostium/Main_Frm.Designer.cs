@@ -661,6 +661,7 @@
             this.Panel_ConfigXml = new System.Windows.Forms.Panel();
             this.groupBox3 = new Ostium.ModernUI.ModernGroupBox();
             this.PanelGrpOpt_Pnl = new System.Windows.Forms.Panel();
+            this.SearchEngine_Opt_Cbx = new System.Windows.Forms.ComboBox();
             this.label46 = new System.Windows.Forms.Label();
             this.NetLogViewer_Link = new System.Windows.Forms.Label();
             this.NetLogViewer_Opt_Txt = new System.Windows.Forms.TextBox();
@@ -703,7 +704,6 @@
             this.label20 = new System.Windows.Forms.Label();
             this.label18 = new System.Windows.Forms.Label();
             this.UserAgent_Opt_Txt = new System.Windows.Forms.TextBox();
-            this.SearchEngine_Opt_Txt = new System.Windows.Forms.TextBox();
             this.label19 = new System.Windows.Forms.Label();
             this.panel42 = new System.Windows.Forms.Panel();
             this.panel27 = new System.Windows.Forms.Panel();
@@ -1420,26 +1420,26 @@
             // OpnBokmark_Btn
             // 
             this.OpnBokmark_Btn.Name = "OpnBokmark_Btn";
-            this.OpnBokmark_Btn.Size = new System.Drawing.Size(180, 22);
+            this.OpnBokmark_Btn.Size = new System.Drawing.Size(141, 22);
             this.OpnBokmark_Btn.Text = "Open";
             this.OpnBokmark_Btn.Click += new System.EventHandler(this.OpnBookmark_Btn_Click);
             // 
             // CreateBookmark_Btn
             // 
             this.CreateBookmark_Btn.Name = "CreateBookmark_Btn";
-            this.CreateBookmark_Btn.Size = new System.Drawing.Size(180, 22);
+            this.CreateBookmark_Btn.Size = new System.Drawing.Size(141, 22);
             this.CreateBookmark_Btn.Text = "Create";
             this.CreateBookmark_Btn.Click += new System.EventHandler(this.CreateBookmark_Btn_Click);
             // 
             // toolStripSeparator32
             // 
             this.toolStripSeparator32.Name = "toolStripSeparator32";
-            this.toolStripSeparator32.Size = new System.Drawing.Size(177, 6);
+            this.toolStripSeparator32.Size = new System.Drawing.Size(138, 6);
             // 
             // OpnScriptl_Btn
             // 
             this.OpnScriptl_Btn.Name = "OpnScriptl_Btn";
-            this.OpnScriptl_Btn.Size = new System.Drawing.Size(180, 22);
+            this.OpnScriptl_Btn.Size = new System.Drawing.Size(141, 22);
             this.OpnScriptl_Btn.Text = "File Script JS";
             this.OpnScriptl_Btn.Click += new System.EventHandler(this.OpnScriptl_Btn_Click);
             // 
@@ -1754,33 +1754,33 @@
             // ConfigOBE_Btn
             // 
             this.ConfigOBE_Btn.Name = "ConfigOBE_Btn";
-            this.ConfigOBE_Btn.Size = new System.Drawing.Size(180, 22);
+            this.ConfigOBE_Btn.Size = new System.Drawing.Size(144, 22);
             this.ConfigOBE_Btn.Text = "Config";
             this.ConfigOBE_Btn.Click += new System.EventHandler(this.ConfigOBE_Btn_Click);
             // 
             // StartOBE_Btn
             // 
             this.StartOBE_Btn.Name = "StartOBE_Btn";
-            this.StartOBE_Btn.Size = new System.Drawing.Size(180, 22);
+            this.StartOBE_Btn.Size = new System.Drawing.Size(144, 22);
             this.StartOBE_Btn.Text = "Server Start";
             this.StartOBE_Btn.Click += new System.EventHandler(this.StartOBE_Btn_Click);
             // 
             // LocalhostOBE_Btn
             // 
             this.LocalhostOBE_Btn.Name = "LocalhostOBE_Btn";
-            this.LocalhostOBE_Btn.Size = new System.Drawing.Size(180, 22);
+            this.LocalhostOBE_Btn.Size = new System.Drawing.Size(144, 22);
             this.LocalhostOBE_Btn.Text = "Localhost";
             this.LocalhostOBE_Btn.Click += new System.EventHandler(this.LocalhostOBE_Btn_Click);
             // 
             // toolStripSeparator41
             // 
             this.toolStripSeparator41.Name = "toolStripSeparator41";
-            this.toolStripSeparator41.Size = new System.Drawing.Size(177, 6);
+            this.toolStripSeparator41.Size = new System.Drawing.Size(141, 6);
             // 
             // DenoUpdate_Btn
             // 
             this.DenoUpdate_Btn.Name = "DenoUpdate_Btn";
-            this.DenoUpdate_Btn.Size = new System.Drawing.Size(180, 22);
+            this.DenoUpdate_Btn.Size = new System.Drawing.Size(144, 22);
             this.DenoUpdate_Btn.Text = "Deno Update";
             this.DenoUpdate_Btn.Click += new System.EventHandler(this.DenoUpdate_Btn_Click);
             // 
@@ -8069,6 +8069,7 @@
             // PanelGrpOpt_Pnl
             // 
             this.PanelGrpOpt_Pnl.AutoScroll = true;
+            this.PanelGrpOpt_Pnl.Controls.Add(this.SearchEngine_Opt_Cbx);
             this.PanelGrpOpt_Pnl.Controls.Add(this.label46);
             this.PanelGrpOpt_Pnl.Controls.Add(this.NetLogViewer_Link);
             this.PanelGrpOpt_Pnl.Controls.Add(this.NetLogViewer_Opt_Txt);
@@ -8111,7 +8112,6 @@
             this.PanelGrpOpt_Pnl.Controls.Add(this.label20);
             this.PanelGrpOpt_Pnl.Controls.Add(this.label18);
             this.PanelGrpOpt_Pnl.Controls.Add(this.UserAgent_Opt_Txt);
-            this.PanelGrpOpt_Pnl.Controls.Add(this.SearchEngine_Opt_Txt);
             this.PanelGrpOpt_Pnl.Controls.Add(this.label19);
             this.PanelGrpOpt_Pnl.Dock = System.Windows.Forms.DockStyle.Fill;
             this.PanelGrpOpt_Pnl.Location = new System.Drawing.Point(3, 19);
@@ -8119,6 +8119,18 @@
             this.PanelGrpOpt_Pnl.Padding = new System.Windows.Forms.Padding(0, 0, 0, 10);
             this.PanelGrpOpt_Pnl.Size = new System.Drawing.Size(708, 512);
             this.PanelGrpOpt_Pnl.TabIndex = 16;
+            // 
+            // SearchEngine_Opt_Cbx
+            // 
+            this.SearchEngine_Opt_Cbx.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(22)))), ((int)(((byte)(26)))));
+            this.SearchEngine_Opt_Cbx.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.SearchEngine_Opt_Cbx.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.SearchEngine_Opt_Cbx.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(191)))), ((int)(((byte)(36)))));
+            this.SearchEngine_Opt_Cbx.FormattingEnabled = true;
+            this.SearchEngine_Opt_Cbx.Location = new System.Drawing.Point(7, 219);
+            this.SearchEngine_Opt_Cbx.Name = "SearchEngine_Opt_Cbx";
+            this.SearchEngine_Opt_Cbx.Size = new System.Drawing.Size(675, 23);
+            this.SearchEngine_Opt_Cbx.TabIndex = 44;
             // 
             // label46
             // 
@@ -8580,17 +8592,6 @@
             this.UserAgent_Opt_Txt.Name = "UserAgent_Opt_Txt";
             this.UserAgent_Opt_Txt.Size = new System.Drawing.Size(675, 23);
             this.UserAgent_Opt_Txt.TabIndex = 9;
-            // 
-            // SearchEngine_Opt_Txt
-            // 
-            this.SearchEngine_Opt_Txt.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(22)))), ((int)(((byte)(26)))));
-            this.SearchEngine_Opt_Txt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.SearchEngine_Opt_Txt.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.SearchEngine_Opt_Txt.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(191)))), ((int)(((byte)(36)))));
-            this.SearchEngine_Opt_Txt.Location = new System.Drawing.Point(7, 219);
-            this.SearchEngine_Opt_Txt.Name = "SearchEngine_Opt_Txt";
-            this.SearchEngine_Opt_Txt.Size = new System.Drawing.Size(675, 23);
-            this.SearchEngine_Opt_Txt.TabIndex = 7;
             // 
             // label19
             // 
@@ -9056,7 +9057,6 @@
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.TextBox UrlTradWebPage_Opt_Txt;
         private System.Windows.Forms.Label label17;
-        private System.Windows.Forms.TextBox SearchEngine_Opt_Txt;
         private System.Windows.Forms.Label label18;
         private System.Windows.Forms.TextBox UserAgent_Opt_Txt;
         private System.Windows.Forms.Label label19;
@@ -9488,6 +9488,7 @@
         private System.Windows.Forms.Label NetLogViewer_Link;
         private System.Windows.Forms.TextBox NetLogViewer_Opt_Txt;
         private System.Windows.Forms.Label label48;
+        private System.Windows.Forms.ComboBox SearchEngine_Opt_Cbx;
     }
 }
 
