@@ -13,4 +13,4 @@ if not exist "%~dp0deno.exe" (
     exit
 )
 
-"%~dp0deno.exe" run -A TraceRoute\server.ts
+"%~dp0deno.exe" run -A --unstable-no-legacy-abort TraceRoute\server.ts
