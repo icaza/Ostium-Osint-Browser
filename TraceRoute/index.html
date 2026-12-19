@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>TraceRoute — Network Path Visualizer</title>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">◎</div>
+          <div>
+            <h1>TraceRoute</h1>
+            <p>Real-time network path visualizer</p>
+          </div>
+        </div>
+
+        <form id="trace-form" class="trace-form" autocomplete="off">
+          <label class="sr-only" for="target">Target host or URL</label>
+          <input
+            id="target"
+            name="target"
+            type="text"
+            placeholder="example.com or https://example.com"
+            spellcheck="false"
+            autocapitalize="off"
+            required
+          />
+          <button id="start-btn" class="btn primary" type="submit">
+            Trace Route
+          </button>
+          <button id="stop-btn" class="btn danger" type="button" disabled>
+            Stop
+          </button>
+        </form>
+      </header>
+
+      <main class="workspace">
+        <section class="map-panel" aria-label="Route map">
+          <div id="map"></div>
+
+          <div class="map-legend">
+            <span class="legend-item">
+              <span class="legend-dot origin"></span>
+              Origin (approximate)
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot hop"></span>
+              Hop
+            </span>
+            <span class="legend-note">
+              Private hops are listed but not plotted on the map.
+            </span>
+          </div>
+        </section>
+
+        <aside class="details-panel" aria-label="Route details">
+          <section class="summary">
+            <div class="summary-header">
+              <span class="summary-title">Trace summary</span>
+              <span id="status-pill" class="status-pill idle">Idle</span>
+            </div>
+
+            <div class="summary-grid">
+              <div class="summary-item">
+                <span class="label">Target</span>
+                <span id="summary-target" class="value mono">—</span>
+              </div>
+              <div class="summary-item">
+                <span class="label">Resolved IP</span>
+                <span id="summary-resolved" class="value mono">—</span>
+              </div>
+              <div class="summary-item">
+                <span class="label">Hops</span>
+                <span id="summary-hops" class="value">0</span>
+              </div>
+              <div class="summary-item">
+                <span class="label">Elapsed</span>
+                <span id="summary-elapsed" class="value">0.0 s</span>
+              </div>
+            </div>
+
+            <div id="error-banner" class="error-banner" hidden></div>
+          </section>
+
+          <section class="hops-section">
+            <div class="hops-header">
+              <span>Route hops</span>
+              <span class="hops-hint">RTT per probe</span>
+            </div>
+
+            <ol id="hops-list" class="hops-list" aria-live="polite">
+              <li class="empty-state">
+                Enter a target and start a trace to see the path.
+              </li>
+            </ol>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

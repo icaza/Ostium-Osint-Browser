@@ -13,4 +13,4 @@ if not exist "%~dp0deno.exe" (
     exit
 )
 
-"%~dp0deno.exe" run --allow-net --allow-read --allow-write --allow-env app.ts
+"%~dp0deno.exe" run -A TraceRoute\server.ts
