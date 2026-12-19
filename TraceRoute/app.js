@@ -1,6 +1,8 @@
 /* TraceRoute frontend — Leaflet + SSE streaming via fetch(). */
 
 const API_URL = "/api/trace";
+const TILE_FILTER =
+  "invert(1) hue-rotate(180deg) brightness(0.9) contrast(1.1) saturate(0.9)";
 
 const state = {
   running: false,
@@ -11,6 +13,9 @@ const state = {
   durationMs: null,
   abortController: null,
   elapsedTimer: null,
+  polylineRaf: null,
+  fitBoundsTimer: null,
+  showCoords: true,
   hops: new Map(), // hop number -> hop object
   markers: new Map(), // hop number -> Leaflet marker
   origin: null,
@@ -22,6 +27,9 @@ const els = {
   input: document.getElementById("target"),
   startBtn: document.getElementById("start-btn"),
   stopBtn: document.getElementById("stop-btn"),
+  exportBtn: document.getElementById("export-btn"),
+  coordsToggleBtn: document.getElementById("coords-toggle-btn"),
+  mapContainer: document.getElementById("map"),
   statusPill: document.getElementById("status-pill"),
   summaryTarget: document.getElementById("summary-target"),
   summaryResolved: document.getElementById("summary-resolved"),
@@ -32,7 +40,7 @@ const els = {
 };
 
 /* -------------------------------------------------------------------------- */
-/*  Map                                                                        */
+/*  Map                                                                       */
 /* -------------------------------------------------------------------------- */
 
 let map;
@@ -50,12 +58,13 @@ function initMap() {
 
   L.control.zoom({ position: "bottomright" }).addTo(map);
 
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19,
-  subdomains: "abc",
-  attribution:
-    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-}).addTo(map);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    subdomains: "abc",
+    crossOrigin: "anonymous",
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors | Powered by <a href="https://veydunet.com/ostium" target="_blank">Ostium Osint</a>',
+  }).addTo(map);
 
   markersLayer = L.layerGroup().addTo(map);
 
@@ -66,10 +75,12 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     dashArray: "6 6",
     lineJoin: "round",
   }).addTo(map);
+
+  setMarkerCoordsVisible(state.showCoords);
 }
 
 /* -------------------------------------------------------------------------- */
-/*  UI helpers                                                                 */
+/*  UI & coordinate helpers                                                   */
 /* -------------------------------------------------------------------------- */
 
 function escapeHtml(value) {
@@ -91,8 +102,44 @@ function escapeHtml(value) {
   });
 }
 
+function hasValidCoords(geo) {
+  return Boolean(
+    geo &&
+      typeof geo.lat === "number" &&
+      typeof geo.lon === "number" &&
+      Number.isFinite(geo.lat) &&
+      Number.isFinite(geo.lon) &&
+      geo.lat >= -90 &&
+      geo.lat <= 90 &&
+      geo.lon >= -180 &&
+      geo.lon <= 180,
+  );
+}
+
+function formatCoord(value) {
+  return Number.isFinite(value) ? value.toFixed(4) : "—";
+}
+
+function formatCoords(lat, lon) {
+  return `${formatCoord(lat)}, ${formatCoord(lon)}`;
+}
+
+function setMarkerCoordsVisible(visible) {
+  state.showCoords = Boolean(visible);
+  els.mapContainer.classList.toggle("show-coords", state.showCoords);
+  els.coordsToggleBtn.classList.toggle("active", state.showCoords);
+  els.coordsToggleBtn.setAttribute("aria-pressed", String(state.showCoords));
+  els.coordsToggleBtn.textContent = state.showCoords ? "Coords: ON" : "Coords: OFF";
+}
+
+function toggleMarkerCoords() {
+  setMarkerCoordsVisible(!state.showCoords);
+}
+
 function countryFlag(countryCode) {
-  if (!countryCode || countryCode.length !== 2) return "";
+  if (typeof countryCode !== "string" || !/^[a-zA-Z]{2}$/.test(countryCode)) {
+    return "";
+  }
   const base = 0x1f1e6;
   return String.fromCodePoint(
     ...[...countryCode.toUpperCase()].map(
@@ -131,11 +178,17 @@ function showError(message) {
   els.errorBanner.textContent = message;
 }
 
+function updateExportButton() {
+  const hasData = state.hops.size > 0 || hasValidCoords(state.origin);
+  els.exportBtn.disabled = state.running || !hasData;
+}
+
 function setRunning(running) {
   state.running = running;
   els.startBtn.disabled = running;
   els.stopBtn.disabled = !running;
   els.input.disabled = running;
+  updateExportButton();
 }
 
 function updateStatusPill() {
@@ -153,12 +206,11 @@ function updateSummary() {
       Date.now() - state.startedAt,
     );
   } else {
-    els.summaryElapsed.textContent = formatDuration(
-      state.durationMs ?? 0,
-    );
+    els.summaryElapsed.textContent = formatDuration(state.durationMs ?? 0);
   }
 
   updateStatusPill();
+  updateExportButton();
 }
 
 function startElapsedTimer() {
@@ -179,7 +231,20 @@ function stopElapsedTimer() {
   }
 }
 
+function cancelScheduledMapUpdates() {
+  if (state.polylineRaf !== null) {
+    cancelAnimationFrame(state.polylineRaf);
+    state.polylineRaf = null;
+  }
+  if (state.fitBoundsTimer !== null) {
+    clearTimeout(state.fitBoundsTimer);
+    state.fitBoundsTimer = null;
+  }
+}
+
 function resetUI() {
+  cancelScheduledMapUpdates();
+
   state.target = null;
   state.resolvedTarget = null;
   state.startedAt = 0;
@@ -200,7 +265,7 @@ function resetUI() {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Hop rendering                                                              */
+/*  Hop rendering (incremental DOM updates)                                   */
 /* -------------------------------------------------------------------------- */
 
 function locationLabel(hop) {
@@ -209,7 +274,9 @@ function locationLabel(hop) {
     const place = [hop.geo.city, hop.geo.regionName, hop.geo.country]
       .filter(Boolean)
       .join(", ");
-    const isp = hop.geo.isp ? `<span class="isp"> · ${escapeHtml(hop.geo.isp)}</span>` : "";
+    const isp = hop.geo.isp
+      ? `<span class="isp"> · ${escapeHtml(hop.geo.isp)}</span>`
+      : "";
     return `${flag ? `<span class="flag">${flag}</span>` : ""}${escapeHtml(place || "Unknown location")}${isp}`;
   }
 
@@ -232,16 +299,14 @@ function locationLabel(hop) {
   return "";
 }
 
-function renderHopItem(hop) {
-  const ipLabel = hop.ip
-    ? escapeHtml(hop.ip)
-    : '<span class="hop-ip empty">Request timed out</span>';
-
+function renderHopItemHtml(hop) {
+  const hopNum = escapeHtml(hop.hop);
   const ipHtml = hop.ip
     ? `<span class="hop-ip mono">${escapeHtml(hop.ip)}</span>`
     : '<span class="hop-ip empty">Request timed out</span>';
 
-  const rttHtml = hop.rttDisplay
+  const rtts = Array.isArray(hop.rttDisplay) ? hop.rttDisplay : [];
+  const rttHtml = rtts
     .map(
       (rtt) =>
         `<span class="rtt-chip ${rtt === "—" ? "empty" : ""}">${escapeHtml(rtt)}</span>`,
@@ -249,19 +314,54 @@ function renderHopItem(hop) {
     .join("");
 
   const metaHtml = locationLabel(hop);
+  const clickable = hasValidCoords(hop.geo);
+  const coordsHtml = clickable
+    ? `<div class="hop-coords">Lat ${escapeHtml(formatCoord(hop.geo.lat))} · Lon ${escapeHtml(formatCoord(hop.geo.lon))}</div>`
+    : "";
 
   return `
-    <li class="hop-item status-${escapeHtml(hop.geoStatus || "pending")}" data-hop="${hop.hop}">
-      <div class="hop-number">${hop.hop}</div>
+    <li class="hop-item status-${escapeHtml(hop.geoStatus || "pending")}${clickable ? " clickable" : ""}" data-hop="${hopNum}">
+      <div class="hop-number">${hopNum}</div>
       <div class="hop-main">
         <div class="hop-line">
           ${ipHtml}
           <span class="hop-rtts">${rttHtml}</span>
         </div>
         <div class="hop-meta">${metaHtml}</div>
+        ${coordsHtml}
       </div>
     </li>
   `;
+}
+
+function createElementFromHtml(html) {
+  const tpl = document.createElement("template");
+  tpl.innerHTML = html.trim();
+  return tpl.content.firstElementChild;
+}
+
+function upsertHopElement(hop) {
+  const empty = els.hopsList.querySelector(".empty-state");
+  if (empty) empty.remove();
+
+  const nextEl = createElementFromHtml(renderHopItemHtml(hop));
+  if (!nextEl) return;
+
+  const existing = els.hopsList.querySelector(`li[data-hop="${hop.hop}"]`);
+  if (existing) {
+    existing.replaceWith(nextEl);
+    return;
+  }
+
+  for (const child of els.hopsList.children) {
+    const childHop = Number(child.getAttribute("data-hop"));
+    if (Number.isInteger(childHop) && childHop > hop.hop) {
+      els.hopsList.insertBefore(nextEl, child);
+      return;
+    }
+  }
+
+  els.hopsList.appendChild(nextEl);
 }
 
 function renderHops() {
@@ -273,26 +373,41 @@ function renderHops() {
   }
 
   const sorted = [...state.hops.values()].sort((a, b) => a.hop - b.hop);
-  els.hopsList.innerHTML = sorted.map(renderHopItem).join("");
+  els.hopsList.innerHTML = sorted.map(renderHopItemHtml).join("");
+}
+
+function focusHopOnMap(hopNumber) {
+  const hop = state.hops.get(hopNumber);
+  const marker = state.markers.get(hopNumber);
+  if (!hop || !marker || !hasValidCoords(hop.geo) || !map) return;
+
+  map.panTo([hop.geo.lat, hop.geo.lon], { animate: true, duration: 0.35 });
+  marker.openPopup();
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Map markers and polyline                                                   */
+/*  Map markers and polyline                                                  */
 /* -------------------------------------------------------------------------- */
 
-function makeHopIcon(hop) {
+function makeHopIcon(hop, geo) {
+  const coordsHtml = hasValidCoords(geo)
+    ? `<span class="hop-marker-coords">${escapeHtml(formatCoords(geo.lat, geo.lon))}</span>`
+    : "";
   return L.divIcon({
     className: "hop-marker-wrapper",
-    html: `<div class="hop-marker">${hop}</div>`,
+    html: `<div class="hop-marker">${escapeHtml(hop)}</div>${coordsHtml}`,
     iconSize: [26, 26],
     iconAnchor: [13, 13],
   });
 }
 
-function makeOriginIcon() {
+function makeOriginIcon(origin) {
+  const coordsHtml = hasValidCoords(origin)
+    ? `<span class="hop-marker-coords origin">${escapeHtml(formatCoords(origin.lat, origin.lon))}</span>`
+    : "";
   return L.divIcon({
     className: "hop-marker-wrapper",
-    html: '<div class="hop-marker origin">YOU</div>',
+    html: `<div class="hop-marker origin">YOU</div>${coordsHtml}`,
     iconSize: [30, 30],
     iconAnchor: [15, 15],
   });
@@ -300,7 +415,7 @@ function makeOriginIcon() {
 
 function popupHtmlForHop(hop) {
   const geo = hop.geo;
-  if (!geo) return "";
+  if (!hasValidCoords(geo)) return "";
 
   const flag = countryFlag(geo.countryCode);
   const place = [geo.city, geo.regionName, geo.country]
@@ -309,26 +424,30 @@ function popupHtmlForHop(hop) {
 
   return `
     <div class="popup">
-      <div class="popup-title">Hop ${hop.hop}</div>
-      <div class="popup-row"><span>IP</span><strong>${escapeHtml(hop.ip)}</strong></div>
+      <div class="popup-title">Hop ${escapeHtml(hop.hop)}</div>
+      <div class="popup-row"><span>IP</span><strong class="mono">${escapeHtml(hop.ip)}</strong></div>
       <div class="popup-row"><span>Location</span><strong>${flag} ${escapeHtml(place || "Unknown")}</strong></div>
+      <div class="popup-row"><span>Latitude</span><strong class="mono">${escapeHtml(formatCoord(geo.lat))}</strong></div>
+      <div class="popup-row"><span>Longitude</span><strong class="mono">${escapeHtml(formatCoord(geo.lon))}</strong></div>
       <div class="popup-row"><span>ISP</span><strong>${escapeHtml(geo.isp || geo.org || "Unknown")}</strong></div>
-      <div class="popup-row"><span>RTT</span><strong>${escapeHtml(hop.rttDisplay.join(" / "))}</strong></div>
+      <div class="popup-row"><span>RTT</span><strong class="mono">${escapeHtml((hop.rttDisplay || []).join(" / "))}</strong></div>
     </div>
   `;
 }
 
 function addHopMarker(hop, geo) {
-  if (state.markers.has(hop.hop)) return;
+  if (!hasValidCoords(geo) || state.markers.has(hop.hop)) return;
 
   const marker = L.marker([geo.lat, geo.lon], {
-    icon: makeHopIcon(hop.hop),
+    icon: makeHopIcon(hop.hop, geo),
     keyboard: false,
     zIndexOffset: 500,
   }).addTo(markersLayer);
 
+  const place =
+    geo.city || geo.regionName || geo.country || geo.isp || geo.query || "Unknown";
   marker.bindTooltip(
-    `Hop ${hop.hop} · ${geo.city || geo.regionName || geo.country || geo.isp || geo.query || "Unknown"}`,
+    `Hop ${escapeHtml(hop.hop)} · ${escapeHtml(place)} (${escapeHtml(formatCoords(geo.lat, geo.lon))})`,
     {
       direction: "top",
       offset: [0, -14],
@@ -337,71 +456,787 @@ function addHopMarker(hop, geo) {
   );
 
   marker.bindPopup(popupHtmlForHop(hop), {
-    maxWidth: 280,
+    maxWidth: 290,
   });
 
   state.markers.set(hop.hop, marker);
 }
 
 function addOriginMarker(origin) {
+  if (!hasValidCoords(origin)) return;
+
   if (state.originMarker) {
-    state.originMarker.remove();
+    markersLayer.removeLayer(state.originMarker);
+    state.originMarker = null;
   }
 
   state.originMarker = L.marker([origin.lat, origin.lon], {
-    icon: makeOriginIcon(),
+    icon: makeOriginIcon(origin),
     keyboard: false,
     zIndexOffset: 1000,
   }).addTo(markersLayer);
 
-  state.originMarker.bindTooltip("Your approximate public location", {
-    direction: "top",
-    offset: [0, -16],
-    className: "route-tooltip",
-  });
+  state.originMarker.bindTooltip(
+    `Your approximate location (${escapeHtml(formatCoords(origin.lat, origin.lon))})`,
+    {
+      direction: "top",
+      offset: [0, -16],
+      className: "route-tooltip",
+    },
+  );
 
   state.originMarker.bindPopup(
     `<div class="popup">
       <div class="popup-title">Your approximate location</div>
       <div class="popup-row"><span>City</span><strong>${escapeHtml(origin.city || "Unknown")}</strong></div>
       <div class="popup-row"><span>Country</span><strong>${escapeHtml(origin.country || "Unknown")}</strong></div>
+      <div class="popup-row"><span>Latitude</span><strong class="mono">${escapeHtml(formatCoord(origin.lat))}</strong></div>
+      <div class="popup-row"><span>Longitude</span><strong class="mono">${escapeHtml(formatCoord(origin.lon))}</strong></div>
       <div class="popup-row"><span>ISP</span><strong>${escapeHtml(origin.isp || "Unknown")}</strong></div>
     </div>`,
-    { maxWidth: 260 },
+    { maxWidth: 270 },
   );
 }
 
-function updatePolyline() {
+function collectRoutePoints() {
   const points = [];
 
-  if (state.origin) {
+  if (hasValidCoords(state.origin)) {
     points.push([state.origin.lat, state.origin.lon]);
   }
 
   const geoHops = [...state.hops.values()]
-    .filter((hop) => hop.geo)
+    .filter((hop) => hasValidCoords(hop.geo))
     .sort((a, b) => a.hop - b.hop);
 
   for (const hop of geoHops) {
     points.push([hop.geo.lat, hop.geo.lon]);
   }
 
+  return points;
+}
+
+function applyPolylineUpdate() {
+  const points = collectRoutePoints();
   polyline.setLatLngs(points);
 
-  if (points.length >= 2) {
-    map.fitBounds(polyline.getBounds(), {
-      padding: [50, 50],
-      maxZoom: 6,
-      animate: true,
-      duration: 0.6,
+  if (state.fitBoundsTimer !== null) {
+    clearTimeout(state.fitBoundsTimer);
+  }
+  state.fitBoundsTimer = setTimeout(() => {
+    state.fitBoundsTimer = null;
+    if (!map) return;
+
+    const currentPoints = collectRoutePoints();
+    if (currentPoints.length >= 2) {
+      map.fitBounds(polyline.getBounds(), {
+        padding: [56, 56],
+        maxZoom: 6,
+        animate: true,
+        duration: 0.5,
+      });
+    } else if (currentPoints.length === 1) {
+      map.setView(currentPoints[0], Math.max(map.getZoom(), 4), {
+        animate: true,
+      });
+    }
+  }, 120);
+}
+
+function schedulePolylineUpdate() {
+  if (state.polylineRaf !== null) return;
+  state.polylineRaf = requestAnimationFrame(() => {
+    state.polylineRaf = null;
+    applyPolylineUpdate();
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Map screenshot & standalone HTML report export                            */
+/* -------------------------------------------------------------------------- */
+
+function drawRoundedRect(ctx, x, y, width, height, radius) {
+  const r = Math.min(radius, width / 2, height / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + width - r, y);
+  ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+  ctx.lineTo(x + width, y + height - r);
+  ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+  ctx.lineTo(x + r, y + height);
+  ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function drawGraticuleFallback(ctx, width, height) {
+  ctx.save();
+  ctx.strokeStyle = "rgba(139, 148, 158, 0.16)";
+  ctx.lineWidth = 1;
+  ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+  ctx.fillStyle = "rgba(139, 148, 158, 0.5)";
+
+  for (let lat = -60; lat <= 60; lat += 30) {
+    const p = map.latLngToContainerPoint([lat, 0]);
+    if (p.y < -10 || p.y > height + 10) continue;
+    ctx.beginPath();
+    ctx.moveTo(0, p.y);
+    ctx.lineTo(width, p.y);
+    ctx.stroke();
+    ctx.fillText(`${lat}°`, 8, p.y - 4);
+  }
+
+  for (let lon = -180; lon <= 180; lon += 30) {
+    const p = map.latLngToContainerPoint([0, lon]);
+    if (p.x < -10 || p.x > width + 10) continue;
+    ctx.beginPath();
+    ctx.moveTo(p.x, 0);
+    ctx.lineTo(p.x, height);
+    ctx.stroke();
+    if (p.x > 26 && p.x < width - 26) {
+      ctx.fillText(`${lon}°`, p.x + 4, height - 30);
+    }
+  }
+
+  ctx.restore();
+}
+
+function drawCoordPill(ctx, text, cx, topY, isOrigin) {
+  ctx.save();
+  ctx.font = '600 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+  const paddingX = 5;
+  const pillHeight = 16;
+  const pillWidth = Math.ceil(ctx.measureText(text).width) + paddingX * 2;
+  const x = cx - pillWidth / 2;
+
+  drawRoundedRect(ctx, x, topY, pillWidth, pillHeight, 4);
+  ctx.fillStyle = "rgba(7, 11, 15, 0.9)";
+  ctx.fill();
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = isOrigin
+    ? "rgba(63, 185, 80, 0.5)"
+    : "rgba(34, 211, 238, 0.4)";
+  ctx.stroke();
+
+  ctx.fillStyle = isOrigin ? "#3fb950" : "#c9d4de";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, cx, topY + pillHeight / 2 + 0.5);
+  ctx.restore();
+}
+
+function captureMapScreenshot() {
+  const rect = els.mapContainer.getBoundingClientRect();
+  const width = Math.max(1, Math.round(rect.width));
+  const height = Math.max(1, Math.round(rect.height));
+  const scale = Math.min(window.devicePixelRatio || 1, 2, 1920 / width);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(width * scale));
+  canvas.height = Math.max(1, Math.round(height * scale));
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return { dataUrl: null, usedFallback: true };
+
+  ctx.scale(scale, scale);
+  ctx.fillStyle = "#070b0f";
+  ctx.fillRect(0, 0, width, height);
+
+  // Attempt to composite already-loaded CORS tiles into an isolated canvas.
+  let drewTiles = false;
+  const tilePane = map?.getPane("tilePane");
+  const tiles = tilePane
+    ? [...tilePane.querySelectorAll("img.leaflet-tile")]
+    : [];
+
+  if (tiles.length > 0) {
+    const tileCanvas = document.createElement("canvas");
+    tileCanvas.width = canvas.width;
+    tileCanvas.height = canvas.height;
+    const tctx = tileCanvas.getContext("2d");
+
+    if (tctx) {
+      tctx.scale(scale, scale);
+      if ("filter" in tctx) {
+        tctx.filter = TILE_FILTER;
+      }
+
+      let drawnCount = 0;
+      for (const img of tiles) {
+        if (!img.complete || img.naturalWidth === 0) continue;
+        const imgRect = img.getBoundingClientRect();
+        const dx = imgRect.left - rect.left;
+        const dy = imgRect.top - rect.top;
+        if (
+          dx + imgRect.width < 0 ||
+          dy + imgRect.height < 0 ||
+          dx > width ||
+          dy > height
+        ) {
+          continue;
+        }
+        try {
+          tctx.drawImage(img, dx, dy, imgRect.width, imgRect.height);
+          drawnCount++;
+        } catch {
+          // Skip unloadable tile.
+        }
+      }
+
+      if (drawnCount > 0) {
+        try {
+          // Fast taint check (1px read instead of double PNG encode).
+          tctx.getImageData(0, 0, 1, 1);
+          ctx.drawImage(tileCanvas, 0, 0, width, height);
+          drewTiles = true;
+        } catch {
+          // Canvas tainted by a non-CORS tile; fall back to graticule.
+        }
+      }
+    }
+
+    tileCanvas.width = 0;
+    tileCanvas.height = 0;
+  }
+
+  if (!drewTiles) {
+    drawGraticuleFallback(ctx, width, height);
+  }
+
+  // Draw route polyline matching Leaflet container coordinates.
+  const routePoints = collectRoutePoints();
+  if (routePoints.length >= 2) {
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i < routePoints.length; i++) {
+      const p = map.latLngToContainerPoint(routePoints[i]);
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.strokeStyle = "rgba(34, 211, 238, 0.88)";
+    ctx.lineWidth = 2;
+    ctx.lineJoin = "round";
+    ctx.setLineDash([6, 6]);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Draw numbered hop markers.
+  const geoHops = [...state.hops.values()]
+    .filter((hop) => hasValidCoords(hop.geo))
+    .sort((a, b) => a.hop - b.hop);
+
+  for (const hop of geoHops) {
+    const p = map.latLngToContainerPoint([hop.geo.lat, hop.geo.lon]);
+    const r = 13;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r + 3, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(34, 211, 238, 0.14)";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = "#0b1620";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#22d3ee";
+    ctx.stroke();
+
+    ctx.fillStyle = "#e6edf3";
+    ctx.font = '700 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(String(hop.hop), p.x, p.y + 0.5);
+    ctx.restore();
+
+    if (state.showCoords) {
+      drawCoordPill(
+        ctx,
+        formatCoords(hop.geo.lat, hop.geo.lon),
+        p.x,
+        p.y + r + 4,
+        false,
+      );
+    }
+  }
+
+  // Draw origin marker on top.
+  if (hasValidCoords(state.origin)) {
+    const p = map.latLngToContainerPoint([state.origin.lat, state.origin.lon]);
+    const r = 15;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r + 3, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(63, 185, 80, 0.16)";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = "#081a11";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#3fb950";
+    ctx.stroke();
+
+    ctx.fillStyle = "#3fb950";
+    ctx.font = '700 8px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("YOU", p.x, p.y + 0.5);
+    ctx.restore();
+
+    if (state.showCoords) {
+      drawCoordPill(
+        ctx,
+        formatCoords(state.origin.lat, state.origin.lon),
+        p.x,
+        p.y + r + 4,
+        true,
+      );
+    }
+  }
+
+  // Compact attribution strip inside the image.
+  const attribution = drewTiles
+    ? "© OpenStreetMap contributors"
+    : "Coordinate grid (map tiles unavailable during export)";
+  ctx.save();
+  ctx.font = '10px Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif';
+  const attrW = Math.ceil(ctx.measureText(attribution).width) + 14;
+  drawRoundedRect(ctx, width - attrW - 8, height - 24, attrW, 18, 4);
+  ctx.fillStyle = "rgba(10, 15, 20, 0.82)";
+  ctx.fill();
+  ctx.fillStyle = "#8b949e";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+  ctx.fillText(attribution, width - 15, height - 15);
+  ctx.restore();
+
+  // Compact legend inside the image.
+  ctx.save();
+  drawRoundedRect(ctx, 10, height - 30, 156, 22, 6);
+  ctx.fillStyle = "rgba(10, 15, 20, 0.84)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(31, 42, 51, 0.9)";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(22, height - 19, 4, 0, Math.PI * 2);
+  ctx.fillStyle = "#3fb950";
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(82, height - 19, 4, 0, Math.PI * 2);
+  ctx.fillStyle = "#22d3ee";
+  ctx.fill();
+
+  ctx.font = '10.5px Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif';
+  ctx.fillStyle = "#c9d4de";
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText("Origin", 31, height - 18.5);
+  ctx.fillText("Hop marker", 91, height - 18.5);
+  ctx.restore();
+
+  let dataUrl = null;
+  try {
+    const candidate = canvas.toDataURL("image/png");
+    if (/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(candidate)) {
+      dataUrl = candidate;
+    }
+  } catch {
+    dataUrl = null;
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+
+  return { dataUrl, usedFallback: !drewTiles };
+}
+
+function buildHtmlReport({ screenshotDataUrl, usedFallback, generatedAt }) {
+  const sortedHops = [...state.hops.values()].sort((a, b) => a.hop - b.hop);
+  const geolocatedCount = sortedHops.filter((h) => hasValidCoords(h.geo)).length;
+
+  const originText = hasValidCoords(state.origin)
+    ? `${[state.origin.city, state.origin.country].filter(Boolean).join(", ") || "Unknown"} (${formatCoords(state.origin.lat, state.origin.lon)})`
+    : "Unavailable";
+
+  const statusText = statusLabel(state.status);
+  const durationText = formatDuration(
+    state.durationMs ?? (state.startedAt ? Date.now() - state.startedAt : 0),
+  );
+
+  const mapSectionHtml = screenshotDataUrl
+    ? `<figure class="map-figure">
+        <img src="${screenshotDataUrl}" alt="TraceRoute map screenshot for ${escapeHtml(state.target || "target")}" />
+        <figcaption>Captured zoom ${escapeHtml(map ? map.getZoom() : "—")} · ${usedFallback ? "Coordinate grid fallback (OSM tiles were unavailable or blocked by CORS)" : "OpenStreetMap dark theme snapshot"}</figcaption>
+      </figure>`
+    : `<div class="map-unavailable">Map screenshot could not be captured in this browser context.</div>`;
+
+  const rowsHtml = sortedHops.length
+    ? sortedHops
+        .map((hop) => {
+          const rtts = Array.isArray(hop.rttDisplay) ? hop.rttDisplay : ["—", "—", "—"];
+          const avgText =
+            typeof hop.avgRtt === "number" && Number.isFinite(hop.avgRtt)
+              ? `${hop.avgRtt.toFixed(1)} ms`
+              : "—";
+
+          const place = hop.geo
+            ? [hop.geo.city, hop.geo.regionName, hop.geo.country]
+                .filter(Boolean)
+                .join(", ") || "Unknown location"
+            : hop.geoStatus === "private"
+            ? "Private / local network"
+            : hop.geoStatus === "no-response"
+            ? "No response"
+            : hop.geoMessage || "Unavailable";
+
+          const provider = hop.geo
+            ? [hop.geo.isp, hop.geo.as].filter(Boolean).join(" · ") || "—"
+            : "—";
+
+          const lat = hasValidCoords(hop.geo) ? formatCoord(hop.geo.lat) : "—";
+          const lon = hasValidCoords(hop.geo) ? formatCoord(hop.geo.lon) : "—";
+          const flag = hop.geo ? countryFlag(hop.geo.countryCode) : "";
+
+          return `<tr>
+            <td class="mono center">${escapeHtml(hop.hop)}</td>
+            <td class="mono">${escapeHtml(hop.ip || "Timed out")}</td>
+            <td class="mono num">${escapeHtml(rtts[0] ?? "—")}</td>
+            <td class="mono num">${escapeHtml(rtts[1] ?? "—")}</td>
+            <td class="mono num">${escapeHtml(rtts[2] ?? "—")}</td>
+            <td class="mono num">${escapeHtml(avgText)}</td>
+            <td>${flag ? `<span class="flag">${flag}</span> ` : ""}${escapeHtml(place)}</td>
+            <td class="muted">${escapeHtml(provider)}</td>
+            <td class="mono num">${escapeHtml(lat)}</td>
+            <td class="mono num">${escapeHtml(lon)}</td>
+            <td><span class="badge status-${escapeHtml(hop.geoStatus || "unknown")}">${escapeHtml(hop.geoStatus || "unknown")}</span></td>
+          </tr>`;
+        })
+        .join("")
+    : `<tr><td colspan="11" class="empty-row">No hops recorded.</td></tr>`;
+
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none';" />
+    <title>TraceRoute Report — ${escapeHtml(state.target || "Trace")}</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a0f14;
+        --panel: #111820;
+        --border: #1f2a33;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --accent: #22d3ee;
+        --success: #3fb950;
+        --warning: #d29922;
+        --danger: #f85149;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 28px 20px 48px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: grid;
+        gap: 18px;
+      }
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--panel);
+        padding: 20px 22px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.01em;
+      }
+      .subtitle {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .status-pill {
+        display: inline-block;
+        padding: 4px 12px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .status-pill.done { color: var(--success); border-color: rgba(63,185,80,0.4); }
+      .status-pill.stopped { color: var(--warning); border-color: rgba(210,153,34,0.4); }
+      .status-pill.error { color: var(--danger); border-color: rgba(248,81,73,0.4); }
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px;
+      }
+      .kpi {
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #0d141b;
+      }
+      .kpi .label {
+        display: block;
+        color: var(--muted);
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+      .kpi .val {
+        display: block;
+        margin-top: 4px;
+        font-size: 14px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .map-figure {
+        margin: 0;
+      }
+      .map-figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #070b0f;
+      }
+      .map-figure figcaption {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 11.5px;
+      }
+      .map-unavailable {
+        padding: 28px;
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      th, td {
+        padding: 9px 10px;
+        border-bottom: 1px solid rgba(31, 42, 51, 0.7);
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        color: var(--muted);
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      tbody tr:hover {
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .center { text-align: center; }
+      .num { text-align: right; white-space: nowrap; }
+      .muted { color: var(--muted); }
+      .flag { margin-right: 2px; }
+      .empty-row { text-align: center; color: var(--muted); padding: 20px; }
+      .badge {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-size: 10.5px;
+        font-weight: 600;
+        border: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      .badge.status-ok { color: var(--success); border-color: rgba(63,185,80,0.4); }
+      .badge.status-private { color: var(--warning); border-color: rgba(210,153,34,0.4); }
+      .badge.status-error, .badge.status-no-response { color: var(--danger); border-color: rgba(248,81,73,0.4); }
+      footer {
+        color: var(--muted);
+        font-size: 11px;
+        text-align: center;
+      }
+      @media print {
+        :root { color-scheme: light; }
+        body { background: #ffffff; color: #111827; padding: 0; }
+        .card { background: #ffffff; border-color: #d1d5db; break-inside: avoid; }
+        .kpi { background: #f9fafb; border-color: #d1d5db; }
+        th, td { border-bottom-color: #e5e7eb; }
+        .muted, h2, .subtitle, .kpi .label, figcaption, footer { color: #4b5563; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <section class="card">
+        <header>
+          <div>
+            <h1>TraceRoute Report</h1>
+            <p class="subtitle">Generated on ${escapeHtml(generatedAt.toLocaleString())}</p>
+          </div>
+          <span class="status-pill ${escapeHtml(state.status)}">${escapeHtml(statusText)}</span>
+        </header>
+      </section>
+
+      <section class="card">
+        <h2>Trace Summary</h2>
+        <div class="summary-grid">
+          <div class="kpi"><span class="label">Target</span><span class="val mono">${escapeHtml(state.target || "—")}</span></div>
+          <div class="kpi"><span class="label">Resolved IP</span><span class="val mono">${escapeHtml(state.resolvedTarget || "—")}</span></div>
+          <div class="kpi"><span class="label">Total Hops</span><span class="val">${escapeHtml(sortedHops.length)}</span></div>
+          <div class="kpi"><span class="label">Geolocated Hops</span><span class="val">${escapeHtml(geolocatedCount)}</span></div>
+          <div class="kpi"><span class="label">Duration</span><span class="val">${escapeHtml(durationText)}</span></div>
+          <div class="kpi"><span class="label">Origin (approx.)</span><span class="val">${escapeHtml(originText)}</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Route Map Screenshot</h2>
+        ${mapSectionHtml}
+      </section>
+
+      <section class="card">
+        <h2>Route Hops</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="center">#</th>
+                <th>IP Address</th>
+                <th class="num">Probe 1</th>
+                <th class="num">Probe 2</th>
+                <th class="num">Probe 3</th>
+                <th class="num">Avg RTT</th>
+                <th>Location</th>
+                <th>ISP / AS</th>
+                <th class="num">Latitude</th>
+                <th class="num">Longitude</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        Exported locally by TraceRoute · Standalone HTML report (no external network requests)
+      </footer>
+    </div>
+  </body>
+</html>
+`;
+}
+
+function buildReportFilename(now) {
+  const safeTarget =
+    (state.target || "trace")
+      .replace(/[^a-zA-Z0-9._-]+/g, "_")
+      .replace(/^_+|_+$/g, "")
+      .slice(0, 60) || "trace";
+
+  const pad = (n) => String(n).padStart(2, "0");
+  const stamp = [
+    now.getFullYear(),
+    pad(now.getMonth() + 1),
+    pad(now.getDate()),
+    "-",
+    pad(now.getHours()),
+    pad(now.getMinutes()),
+    pad(now.getSeconds()),
+  ].join("");
+
+  return `traceroute-${safeTarget}-${stamp}.html`;
+}
+
+function saveHtmlReport() {
+  if (state.running || (state.hops.size === 0 && !hasValidCoords(state.origin))) {
+    return;
+  }
+
+  const originalLabel = els.exportBtn.textContent;
+  els.exportBtn.disabled = true;
+  els.exportBtn.textContent = "Generating…";
+
+  try {
+    const generatedAt = new Date();
+    const { dataUrl, usedFallback } = captureMapScreenshot();
+    const html = buildHtmlReport({
+      screenshotDataUrl: dataUrl,
+      usedFallback,
+      generatedAt,
     });
-  } else if (points.length === 1) {
-    map.setView(points[0], Math.max(map.getZoom(), 4), { animate: true });
+
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = buildReportFilename(generatedAt);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    els.exportBtn.textContent = "Saved!";
+    setTimeout(() => {
+      els.exportBtn.textContent = originalLabel;
+      updateExportButton();
+    }, 1500);
+  } catch (err) {
+    showError(
+      `Failed to save HTML report: ${err instanceof Error ? err.message : String(err)}`,
+    );
+    els.exportBtn.textContent = originalLabel;
+    updateExportButton();
   }
 }
 
 /* -------------------------------------------------------------------------- */
-/*  SSE parsing                                                                */
+/*  SSE parsing                                                               */
 /* -------------------------------------------------------------------------- */
 
 function parseSSEBlock(block) {
@@ -419,7 +1254,9 @@ function parseSSEBlock(block) {
   if (dataLines.length === 0) return null;
 
   try {
-    return { event, data: JSON.parse(dataLines.join("\n")) };
+    const data = JSON.parse(dataLines.join("\n"));
+    if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+    return { event, data };
   } catch {
     return null;
   }
@@ -428,52 +1265,62 @@ function parseSSEBlock(block) {
 function handleEvent(event, data) {
   switch (event) {
     case "meta": {
-      if (data.target) state.target = data.target;
-      if (data.resolvedTarget) state.resolvedTarget = data.resolvedTarget;
+      if (typeof data.target === "string") state.target = data.target;
+      if (typeof data.resolvedTarget === "string") {
+        state.resolvedTarget = data.resolvedTarget;
+      }
       updateSummary();
       break;
     }
 
     case "origin": {
+      if (!hasValidCoords(data)) break;
       state.origin = data;
       addOriginMarker(data);
-      updatePolyline();
+      schedulePolylineUpdate();
+      updateExportButton();
       break;
     }
 
     case "hop": {
-      state.hops.set(data.hop, {
+      if (!Number.isInteger(data.hop) || data.hop < 1 || data.hop > 64) break;
+      const hop = {
         ...data,
         geo: null,
         geoStatus: data.geoStatus || "pending",
         geoMessage: null,
-      });
-      renderHops();
+      };
+      state.hops.set(hop.hop, hop);
+      upsertHopElement(hop);
       updateSummary();
       break;
     }
 
     case "geo": {
+      if (!Number.isInteger(data.hop)) break;
       const hop = state.hops.get(data.hop);
       if (!hop) break;
 
-      hop.geo = data.geo ?? null;
+      hop.geo = hasValidCoords(data.geo) ? data.geo : null;
       hop.geoStatus = data.geoStatus;
-      hop.geoMessage = data.message ?? null;
+      hop.geoMessage = typeof data.message === "string" ? data.message : null;
 
-      if (data.geo) {
-        addHopMarker(hop, data.geo);
+      if (hop.geo) {
+        addHopMarker(hop, hop.geo);
       }
 
-      renderHops();
-      updatePolyline();
+      upsertHopElement(hop);
+      schedulePolylineUpdate();
       break;
     }
 
     case "done": {
       state.running = false;
       state.status = data.code === 0 || state.hops.size > 0 ? "done" : "error";
-      state.durationMs = data.durationMs ?? Date.now() - state.startedAt;
+      state.durationMs =
+        typeof data.durationMs === "number"
+          ? data.durationMs
+          : Date.now() - state.startedAt;
 
       stopElapsedTimer();
       setRunning(false);
@@ -492,7 +1339,9 @@ function handleEvent(event, data) {
       state.status = "error";
       stopElapsedTimer();
       setRunning(false);
-      showError(data.message || "Trace failed.");
+      showError(
+        typeof data.message === "string" ? data.message : "Trace failed.",
+      );
       updateSummary();
       break;
     }
@@ -548,11 +1397,17 @@ async function consumeTrace(response) {
   } catch (error) {
     if (error.name === "AbortError") return;
     throw error;
+  } finally {
+    try {
+      reader.releaseLock();
+    } catch {
+      // Already released.
+    }
   }
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Start / stop                                                               */
+/*  Start / stop                                                              */
 /* -------------------------------------------------------------------------- */
 
 function stopTrace() {
@@ -617,7 +1472,7 @@ async function startTrace(target) {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Wiring                                                                     */
+/*  Wiring                                                                    */
 /* -------------------------------------------------------------------------- */
 
 initMap();
@@ -635,6 +1490,28 @@ els.form.addEventListener("submit", (event) => {
 
 els.stopBtn.addEventListener("click", () => {
   stopTrace();
+});
+
+els.exportBtn.addEventListener("click", () => {
+  saveHtmlReport();
+});
+
+els.coordsToggleBtn.addEventListener("click", () => {
+  toggleMarkerCoords();
+});
+
+els.hopsList.addEventListener("click", (event) => {
+  const item = event.target.closest(".hop-item.clickable");
+  if (!item) return;
+  const hopNum = Number(item.getAttribute("data-hop"));
+  if (Number.isInteger(hopNum)) {
+    focusHopOnMap(hopNum);
+  }
+});
+
+window.addEventListener("pagehide", () => {
+  stopTrace();
+  cancelScheduledMapUpdates();
 });
 
 renderHops();

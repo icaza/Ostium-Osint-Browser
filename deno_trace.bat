@@ -1,7 +1,7 @@
 @echo off
 
 echo ======================================================
-echo       OSTIUM Bookmark Explorer by ICAZA MEDIA
+echo       TraceRoute by ICAZA MEDIA
 echo ======================================================
 echo.
 
@@ -10,7 +10,7 @@ if not exist "%~dp0deno.exe" (
     echo [ERROR] deno.exe not found in the application directory!
     echo Download it from https://deno.com and place deno.exe here.
     pause
-    exit
+    exit /b 1
 )
 
-"%~dp0deno.exe" run -A --unstable-no-legacy-abort TraceRoute\server.ts
+"%~dp0deno.exe" run --unstable-no-legacy-abort --allow-net=127.0.0.1:8000,ip-api.com:80 --allow-read="%~dp0TraceRoute" --allow-run=tracert "%~dp0TraceRoute\server.ts"
