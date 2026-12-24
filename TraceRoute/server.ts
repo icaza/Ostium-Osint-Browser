@@ -3,7 +3,8 @@
 //   deno run --unstable-no-legacy-abort --allow-net=127.0.0.1:8000,ip-api.com:80 --allow-read=TraceRoute --allow-run=tracert TraceRoute/server.ts
 //
 // The server:
-//  - serves the static frontend with hardened security headers,
+//  - serves the static frontend with hardened security headers (Leaflet is bundled
+//    under ./vendor, so no third-party script or stylesheet is loaded at runtime),
 //  - streams `tracert` output to the browser via Server-Sent Events,
 //  - geolocates public hops in batches via ip-api.com (note: free tier is HTTP-only),
 //  - caches geolocation results globally with bounded size/TTL and respects rate limits.
@@ -47,15 +48,19 @@ const SECURITY_HEADERS: Record<string, string> = {
   "x-frame-options": "DENY",
   // OpenStreetMap's tile usage policy requires a valid Referer header;
   // strict-origin-when-cross-origin sends only the origin (no path/query) to HTTPS tile hosts.
-  "User-Agent": "TraceRoute/1.0 (+https://github.com/icaza/Ostium-Osint-Browser; contact: contact@veydunet.com)",
   "referrer-policy": "strict-origin-when-cross-origin",
   "permissions-policy": "camera=(), microphone=(), geolocation=()",
+  // Isolate the page from other windows and stop other origins from embedding our responses.
+  "cross-origin-opener-policy": "same-origin",
+  "cross-origin-resource-policy": "same-origin",
 };
 
+// Leaflet is served from /vendor, so scripts and stylesheets only come from this origin.
+// 'unsafe-inline' stays for styles only (script execution is never inline).
 const PAGE_CSP = [
   "default-src 'self'",
-  "script-src 'self' https://unpkg.com",
-  "style-src 'self' https://unpkg.com 'unsafe-inline'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
   "img-src 'self' https://*.tile.openstreetmap.org data:",
   "connect-src 'self'",
   "font-src 'self'",
@@ -696,6 +701,12 @@ function handleTrace(req: Request): Response {
     const startedAt = Date.now();
     send("meta", { target, startedAt });
 
+    // `tracert` only prints "[ip]" in its header when it resolved a hostname,
+    // so for a literal IPv4 target the resolved address is the target itself.
+    if (isValidIpv4(target)) {
+      send("meta", { target, resolvedTarget: target });
+    }
+
     traceTimeout = setTimeout(() => {
       if (finished) return;
       send("error", { message: "Trace timed out after 120 seconds." });
@@ -899,9 +910,12 @@ function handleTrace(req: Request): Response {
 
 const ROOT = new URL(".", import.meta.url);
 
+// Strict allow-list: only these URL paths can ever be read from disk (no path traversal).
+const VENDOR_CACHE = "public, max-age=86400";
+
 const STATIC_FILES: Record<
   string,
-  { file: string; type: string; csp?: boolean }
+  { file: string; type: string; csp?: boolean; cache?: string }
 > = {
   "/": { file: "index.html", type: "text/html; charset=utf-8", csp: true },
   "/index.html": {
@@ -911,6 +925,16 @@ const STATIC_FILES: Record<
   },
   "/app.js": { file: "app.js", type: "text/javascript; charset=utf-8" },
   "/style.css": { file: "style.css", type: "text/css; charset=utf-8" },
+  "/vendor/leaflet/leaflet.js": {
+    file: "vendor/leaflet/leaflet.js",
+    type: "text/javascript; charset=utf-8",
+    cache: VENDOR_CACHE,
+  },
+  "/vendor/leaflet/leaflet.css": {
+    file: "vendor/leaflet/leaflet.css",
+    type: "text/css; charset=utf-8",
+    cache: VENDOR_CACHE,
+  },
 };
 
 const staticCache = new Map<string, { mtimeMs: number | null; body: string }>();
@@ -932,7 +956,7 @@ async function serveStatic(pathname: string, method: string): Promise<Response> 
     const headers = withSecurityHeaders(
       {
         "content-type": entry.type,
-        "cache-control": "no-cache",
+        "cache-control": entry.cache ?? "no-cache",
       },
       entry.csp === true,
     );

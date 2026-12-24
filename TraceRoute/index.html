@@ -6,12 +6,9 @@
     <meta name="color-scheme" content="dark" />
     <title>TraceRoute — Network Path Visualizer</title>
 
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-      crossorigin=""
-    />
+    <!-- Leaflet 1.9.4, served from ./vendor (identical to the unpkg build previously
+         pinned here by SRI hash), so no third-party code is loaded at runtime. -->
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
     <link rel="stylesheet" href="/style.css" />
   </head>
 
@@ -35,8 +32,10 @@
             placeholder="example.com or https://example.com"
             spellcheck="false"
             autocapitalize="off"
+            list="recent-targets"
             required
           />
+          <datalist id="recent-targets"></datalist>
           <button id="start-btn" class="btn primary" type="submit">
             Trace Route
           </button>
@@ -51,6 +50,24 @@
             title="Save a standalone HTML report with a screenshot of the map and all results"
           >
             Save HTML
+          </button>
+          <button
+            id="csv-btn"
+            class="btn secondary compact"
+            type="button"
+            disabled
+            title="Export the hops as a CSV file (opens in Excel / Sheets)"
+          >
+            CSV
+          </button>
+          <button
+            id="json-btn"
+            class="btn secondary compact"
+            type="button"
+            disabled
+            title="Export the full trace as a JSON file"
+          >
+            JSON
           </button>
         </form>
       </header>
@@ -76,6 +93,14 @@
               title="Show or hide latitude and longitude under markers"
             >
               Coords: ON
+            </button>
+            <button
+              id="fit-btn"
+              class="legend-toggle"
+              type="button"
+              title="Zoom the map to the whole route and follow new hops again"
+            >
+              Fit route
             </button>
             <span class="legend-note">
               Private hops are listed but not plotted on the map.
@@ -107,6 +132,14 @@
                 <span class="label">Elapsed</span>
                 <span id="summary-elapsed" class="value">0.0 s</span>
               </div>
+              <div class="summary-item">
+                <span class="label">Last hop RTT</span>
+                <span id="summary-rtt" class="value">—</span>
+              </div>
+              <div class="summary-item">
+                <span class="label">Silent hops</span>
+                <span id="summary-silent" class="value">0</span>
+              </div>
             </div>
 
             <div id="error-banner" class="error-banner" hidden></div>
@@ -128,11 +161,7 @@
       </main>
     </div>
 
-    <script
-      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-      crossorigin=""
-    ></script>
+    <script src="/vendor/leaflet/leaflet.js"></script>
     <script type="module" src="/app.js"></script>
   </body>
 </html>
