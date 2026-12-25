@@ -155,6 +155,12 @@
             this.NetLogViewer_Mnu = new System.Windows.Forms.ToolStripMenuItem();
             this.NetExport_Btn = new System.Windows.Forms.ToolStripMenuItem();
             this.OpnNLV_Btn = new System.Windows.Forms.ToolStripMenuItem();
+            this.TraceRoute_Mnu = new System.Windows.Forms.ToolStripMenuItem();
+            this.ConfigTRACE_Btn = new System.Windows.Forms.ToolStripMenuItem();
+            this.StartTRACE_Btn = new System.Windows.Forms.ToolStripMenuItem();
+            this.LocalhostTRACE_Btn = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator46 = new System.Windows.Forms.ToolStripSeparator();
+            this.DenoUpdateTrace_Btn = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator40 = new System.Windows.Forms.ToolStripSeparator();
             this.PromptViewer_Mnu = new System.Windows.Forms.ToolStripMenuItem();
             this.BookmarkExplorer_Mnu = new System.Windows.Forms.ToolStripMenuItem();
@@ -1523,6 +1529,7 @@
             this.MessisPlatform_Mnu,
             this.SecureFileExplorer_Mnu,
             this.NetLogViewer_Mnu,
+            this.TraceRoute_Mnu,
             this.toolStripSeparator40,
             this.PromptViewer_Mnu,
             this.BookmarkExplorer_Mnu,
@@ -1726,6 +1733,51 @@
             this.OpnNLV_Btn.Size = new System.Drawing.Size(186, 22);
             this.OpnNLV_Btn.Text = "Netlog Viewer";
             this.OpnNLV_Btn.Click += new System.EventHandler(this.OpnNLV_Btn_Click);
+            // 
+            // TraceRoute_Mnu
+            // 
+            this.TraceRoute_Mnu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.ConfigTRACE_Btn,
+            this.StartTRACE_Btn,
+            this.LocalhostTRACE_Btn,
+            this.toolStripSeparator46,
+            this.DenoUpdateTrace_Btn});
+            this.TraceRoute_Mnu.Name = "TraceRoute_Mnu";
+            this.TraceRoute_Mnu.Size = new System.Drawing.Size(205, 22);
+            this.TraceRoute_Mnu.Text = "Trace Route";
+            // 
+            // ConfigTRACE_Btn
+            // 
+            this.ConfigTRACE_Btn.Name = "ConfigTRACE_Btn";
+            this.ConfigTRACE_Btn.Size = new System.Drawing.Size(144, 22);
+            this.ConfigTRACE_Btn.Text = "Config";
+            this.ConfigTRACE_Btn.Click += new System.EventHandler(this.ConfigTRACE_Btn_Click);
+            // 
+            // StartTRACE_Btn
+            // 
+            this.StartTRACE_Btn.Name = "StartTRACE_Btn";
+            this.StartTRACE_Btn.Size = new System.Drawing.Size(144, 22);
+            this.StartTRACE_Btn.Text = "Server Start";
+            this.StartTRACE_Btn.Click += new System.EventHandler(this.StartTRACE_Btn_Click);
+            // 
+            // LocalhostTRACE_Btn
+            // 
+            this.LocalhostTRACE_Btn.Name = "LocalhostTRACE_Btn";
+            this.LocalhostTRACE_Btn.Size = new System.Drawing.Size(144, 22);
+            this.LocalhostTRACE_Btn.Text = "Localhost";
+            this.LocalhostTRACE_Btn.Click += new System.EventHandler(this.LocalhostTRACE_Btn_Click);
+            // 
+            // toolStripSeparator46
+            // 
+            this.toolStripSeparator46.Name = "toolStripSeparator46";
+            this.toolStripSeparator46.Size = new System.Drawing.Size(141, 6);
+            // 
+            // DenoUpdateTrace_Btn
+            // 
+            this.DenoUpdateTrace_Btn.Name = "DenoUpdateTrace_Btn";
+            this.DenoUpdateTrace_Btn.Size = new System.Drawing.Size(144, 22);
+            this.DenoUpdateTrace_Btn.Text = "Deno Update";
+            this.DenoUpdateTrace_Btn.Click += new System.EventHandler(this.DenoUpdate_Btn_Click);
             // 
             // toolStripSeparator40
             // 
@@ -9489,6 +9541,12 @@
         private System.Windows.Forms.TextBox NetLogViewer_Opt_Txt;
         private System.Windows.Forms.Label label48;
         private System.Windows.Forms.ComboBox SearchEngine_Opt_Cbx;
+        private System.Windows.Forms.ToolStripMenuItem TraceRoute_Mnu;
+        private System.Windows.Forms.ToolStripMenuItem ConfigTRACE_Btn;
+        private System.Windows.Forms.ToolStripMenuItem StartTRACE_Btn;
+        private System.Windows.Forms.ToolStripMenuItem LocalhostTRACE_Btn;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator46;
+        private System.Windows.Forms.ToolStripMenuItem DenoUpdateTrace_Btn;
     }
 }
 

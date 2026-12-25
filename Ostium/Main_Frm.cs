@@ -1468,6 +1468,7 @@ namespace Ostium
                     IndexDir_Btn.Enabled = false;
                     PlantUml_Mnu.Enabled = false;
                     Console_Btn.Enabled = false;
+                    TraceRoute_Mnu.Enabled = false;
 
                     TabPage page1 = Control_Tab.TabPages[1];
                     Control_Tab.TabPages.Remove(page1);
@@ -4820,6 +4821,87 @@ namespace Ostium
             }
         }
 
+        void ConfigTRACE_Btn_Click(object sender, EventArgs e)
+        {
+            string filepath = Path.Combine(AppStart, "TraceRoute", "server.ts");
+
+            if (!File.Exists(filepath))
+            {
+                MessageBox.Show("TraceRoute is not install, go to Discord channel Ostium for fix and help. is not started!",
+                    "TraceRoute", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+            OpenFile_Editor(filepath);
+        }
+
+        void StartTRACE_Btn_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string filepath = Path.Combine(AppStart, "deno_trace.bat");
+
+                if (!File.Exists(filepath))
+                {
+                    MessageBox.Show("TraceRoute is not install, go to Discord channel Ostium for fix and help. is not started!",
+                        "TraceRoute", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    return;
+                }
+
+                using (Process proc = new Process())
+                {
+                    proc.StartInfo.FileName = filepath;
+                    proc.StartInfo.Arguments = string.Empty;
+                    proc.StartInfo.UseShellExecute = true;
+                    proc.StartInfo.WorkingDirectory = Path.Combine(AppStart);
+                    proc.StartInfo.RedirectStandardOutput = false;
+                    proc.Start();
+                }
+            }
+            catch (Exception ex)
+            {
+                senderror.ErrorLog("Error! StartTRACE_Btn_Click: ", ex.ToString(), "Main_Frm", AppStart);
+            }
+        }
+
+        void LocalhostTRACE_Btn_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string filepath = Path.Combine(AppStart, "TraceRoute", "server.ts");
+
+                if (!File.Exists(filepath))
+                {
+                    MessageBox.Show("The configuration file does not exist, go to Discord channel Ostium for fix and help!",
+                        "OstiumBookmarkExplorer", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    return;
+                }
+
+                string[] lines = File.ReadAllLines(filepath);
+
+                string portLine = lines.FirstOrDefault(l => l.Contains("PORT ="));
+
+                if (portLine == null)
+                {
+                    MessageBox.Show("Incomplete configuration!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                string portStr = new string(portLine
+                    .SkipWhile(c => !char.IsDigit(c))
+                    .TakeWhile(char.IsDigit)
+                    .ToArray());
+
+                int port = int.Parse(portStr);
+
+                GoBrowser($"localhost:{port}", 0);
+            }
+            catch (Exception ex)
+            {
+                senderror.ErrorLog("Error! LocalhostTRACE_Btn_Click: ", ex.ToString(), "Main_Frm", AppStart);
+            }
+        }
+
         static string ExtractHostValue(string line)
         {
             int hostIndex = line.IndexOf("host:", StringComparison.OrdinalIgnoreCase);
@@ -4941,7 +5023,7 @@ namespace Ostium
         {
             try
             {
-                string filepath = Path.Combine(AppStart, "OstiumBookmarkExplorer", "startserver.bat");
+                string filepath = Path.Combine(AppStart, "deno_obe.bat");
 
                 if (!File.Exists(filepath))
                 {
@@ -4955,7 +5037,7 @@ namespace Ostium
                     proc.StartInfo.FileName = filepath;
                     proc.StartInfo.Arguments = string.Empty;
                     proc.StartInfo.UseShellExecute = true;
-                    proc.StartInfo.WorkingDirectory = Path.Combine(AppStart, "OstiumBookmarkExplorer");
+                    proc.StartInfo.WorkingDirectory = Path.Combine(AppStart);
                     proc.StartInfo.RedirectStandardOutput = false;
                     proc.Start();
                 }
@@ -4975,7 +5057,7 @@ namespace Ostium
                 if (!File.Exists(filepath))
                 {
                     MessageBox.Show("The configuration file does not exist, go to Discord channel Ostium for fix and help!",
-                        "Messis", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                        "OstiumBookmarkExplorer", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                     return;
                 }
 
@@ -5008,7 +5090,7 @@ namespace Ostium
         {
             try
             {
-                string filepath = Path.Combine(AppStart, "OstiumBookmarkExplorer", "deno.exe");
+                string filepath = Path.Combine(AppStart, "deno.exe");
 
                 if (!File.Exists(filepath))
                 {
@@ -5022,7 +5104,7 @@ namespace Ostium
                     proc.StartInfo.FileName = "cmd.exe";
                     proc.StartInfo.Arguments = $"/k \"{filepath}\" upgrade";
                     proc.StartInfo.UseShellExecute = true;
-                    proc.StartInfo.WorkingDirectory = Path.Combine(AppStart, "OstiumBookmarkExplorer");
+                    proc.StartInfo.WorkingDirectory = Path.Combine(AppStart);
                     proc.StartInfo.RedirectStandardOutput = false;
                     proc.Start();
                 }
