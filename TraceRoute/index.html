@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>TraceRoute — Network Path Visualizer</title>
+
+    <!-- Leaflet 1.9.4, served from ./vendor (identical to the unpkg build previously
+         pinned here by SRI hash), so no third-party code is loaded at runtime. -->
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">◎</div>
+          <div>
+            <h1>TraceRoute</h1>
+            <p>Real-time network path visualizer</p>
+          </div>
+        </div>
+
+        <form id="trace-form" class="trace-form" autocomplete="off">
+          <label class="sr-only" for="target">Target host or URL</label>
+          <input
+            id="target"
+            name="target"
+            type="text"
+            placeholder="example.com or https://example.com"
+            spellcheck="false"
+            autocapitalize="off"
+            list="recent-targets"
+            required
+          />
+          <datalist id="recent-targets"></datalist>
+          <button id="start-btn" class="btn primary" type="submit">
+            Trace Route
+          </button>
+          <button id="stop-btn" class="btn danger" type="button" disabled>
+            Stop
+          </button>
+          <button
+            id="export-btn"
+            class="btn secondary"
+            type="button"
+            disabled
+            title="Save a standalone HTML report with a screenshot of the map and all results"
+          >
+            Save HTML
+          </button>
+          <button
+            id="csv-btn"
+            class="btn secondary compact"
+            type="button"
+            disabled
+            title="Export the hops as a CSV file (opens in Excel / Sheets)"
+          >
+            CSV
+          </button>
+          <button
+            id="json-btn"
+            class="btn secondary compact"
+            type="button"
+            disabled
+            title="Export the full trace as a JSON file"
+          >
+            JSON
+          </button>
+        </form>
+      </header>
+
+      <main class="workspace">
+        <section class="map-panel" aria-label="Route map">
+          <div id="map" class="show-coords"></div>
+
+          <div class="map-legend">
+            <span class="legend-item">
+              <span class="legend-dot origin"></span>
+              Origin (approximate)
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot hop"></span>
+              Hop
+            </span>
+            <button
+              id="coords-toggle-btn"
+              class="legend-toggle active"
+              type="button"
+              aria-pressed="true"
+              title="Show or hide latitude and longitude under markers"
+            >
+              Coords: ON
+            </button>
+            <button
+              id="fit-btn"
+              class="legend-toggle"
+              type="button"
+              title="Zoom the map to the whole route and follow new hops again"
+            >
+              Fit route
+            </button>
+            <span class="legend-note">
+              Private hops are listed but not plotted on the map.
+            </span>
+          </div>
+        </section>
+
+        <aside class="details-panel" aria-label="Route details">
+          <section class="summary">
+            <div class="summary-header">
+              <span class="summary-title">Trace summary</span>
+              <span id="status-pill" class="status-pill idle">Idle</span>
+            </div>
+
+            <div class="summary-grid">
+              <div class="summary-item">
+                <span class="label">Target</span>
+                <span id="summary-target" class="value mono">—</span>
+              </div>
+              <div class="summary-item">
+                <span class="label">Resolved IP</span>
+                <span id="summary-resolved" class="value mono">—</span>
+              </div>
+              <div class="summary-item">
+                <span class="label">Hops</span>
+                <span id="summary-hops" class="value">0</span>
+              </div>
+              <div class="summary-item">
+                <span class="label">Elapsed</span>
+                <span id="summary-elapsed" class="value">0.0 s</span>
+              </div>
+              <div class="summary-item">
+                <span class="label">Last hop RTT</span>
+                <span id="summary-rtt" class="value">—</span>
+              </div>
+              <div class="summary-item">
+                <span class="label">Silent hops</span>
+                <span id="summary-silent" class="value">0</span>
+              </div>
+            </div>
+
+            <div id="error-banner" class="error-banner" hidden></div>
+          </section>
+
+          <section class="hops-section">
+            <div class="hops-header">
+              <span>Route hops</span>
+              <span class="hops-hint">RTT per probe · Click hop to locate</span>
+            </div>
+
+            <ol id="hops-list" class="hops-list" aria-live="polite">
+              <li class="empty-state">
+                Enter a target and start a trace to see the path.
+              </li>
+            </ol>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="/vendor/leaflet/leaflet.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
