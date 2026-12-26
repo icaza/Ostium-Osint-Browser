@@ -593,6 +593,5 @@
   <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" />
   <Import Project="..\packages\SourceGear.sqlite3.3.55.0\build\net471\SourceGear.sqlite3.targets" Condition="Exists('..\packages\SourceGear.sqlite3.3.55.0\build\net471\SourceGear.sqlite3.targets')" />
   <Import Project="..\packages\SQLite.3.55.0\build\net471\SQLite.targets" Condition="Exists('..\packages\SQLite.3.55.0\build\net471\SQLite.targets')" />
-  <Import Project="..\packages\Microsoft.Web.WebView2.1.0.4402.50\build\Microsoft.Web.WebView2.targets" Condition="Exists('..\packages\Microsoft.Web.WebView2.1.0.4402.50\build\Microsoft.Web.WebView2.targets')" />
-  <Import Project="..\packages\Microsoft.Web.WebView2.1.0.4443.33\build\Microsoft.Web.WebView2.targets" Condition="Exists('..\packages\Microsoft.Web.WebView2.1.0.4443.33\build\Microsoft.Web.WebView2.targets')" />
+<Import Project="..\packages\Microsoft.Web.WebView2.1.0.4443.33\build\Microsoft.Web.WebView2.targets" Condition="Exists('..\packages\Microsoft.Web.WebView2.1.0.4443.33\build\Microsoft.Web.WebView2.targets')" />
 </Project>
