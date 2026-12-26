@@ -254,6 +254,8 @@ This tool is an open-source software solution designed to meet the technical req
 
 This project uses several open-source components under different licenses:
 
+- **MapLibre GL JS**: BSD 3-Clause License
+- **Map data and tiles**: © OpenStreetMap contributors (data under ODbL)
 - **PlantUML**: LGPL
 - **Chromium**: BSD License
 - See [DEPENDENCIES](https://github.com/icaza/Ostium-Osint-Browser/network/dependencies) for more details

@@ -748,6 +748,13 @@ namespace Ostium
         {
             try
             {
+                if (torMode)
+                {
+                    MessageBox.Show("Google Earth connects outside Tor. It is disabled in Tor mode.", "Ostium Map",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
                 CreateNameAleat();
                 string file = Path.Combine(MapDir, "temp.kml");
 

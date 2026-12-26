@@ -288,7 +288,7 @@ namespace Ostium
                     //      implementation is experimental, and WebView2 is not an isolated browser environment like Tor Browser.
                     // =============================================================================================================
 
-                    torMode = File.Exists(Path.Combine(AppStart, ".tor"));
+                    torMode = File.Exists(Path.Combine(AppStart, ".tor"));                    
 
                     await InitializeEnvironmentWebview();
 
@@ -359,7 +359,7 @@ namespace Ostium
 
                     Tools_TAB_0.Visible = true;
 
-                    await VerifyUPDT(0);
+                    if (!torMode) await VerifyUPDT(0);
 
                     WbOutParse = WbOutA;
                     WbOutJson = WbOutB;
@@ -1463,8 +1463,6 @@ namespace Ostium
                     Control_Tab.TabPages.Remove(page1);
                     TabPage page4 = Control_Tab.TabPages[4];
                     Control_Tab.TabPages.Remove(page4);
-                    TabPage page3 = Control_Tab.TabPages[3];
-                    Control_Tab.TabPages.Remove(page3);
                 }
                 else
                 {
@@ -2234,7 +2232,7 @@ namespace Ostium
                 var logger = new VisitLogger(Path.Combine(Keeptrack, FileTimeLineName));
                 logger.LogVisit(WBrowse.Source.AbsoluteUri, "No tag");
 
-                await FaviconLoad();
+                if (!torMode) await FaviconLoad();
             }
         }
 
@@ -13011,10 +13009,15 @@ namespace Ostium
                 MessageBox.Show("It seems you are not connected to the Internet.", "No connect", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        static async Task<bool> CheckInternetConnect()
+        async Task<bool> CheckInternetConnect()
         {
             try
             {
+                if (torMode)
+                {
+                    return true;
+                }
+
                 string host = "8.8.8.8";
                 int timeout = 1000;
 
