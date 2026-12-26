@@ -288,6 +288,8 @@ namespace Ostium
                     // =============================================================================================================
 
                     torMode = File.Exists(Path.Combine(AppStart, ".tor"));
+                    if (torMode)
+                        WebRequest.DefaultWebProxy = new WebProxy("http://127.0.0.1:1"); // .NET web requests will fail instead of going live
 
                     await InitializeEnvironmentWebview();
 
@@ -5085,6 +5087,8 @@ namespace Ostium
         {
             try
             {
+                if (torMode) return;
+
                 string filepath = Path.Combine(AppStart, "deno.exe");
 
                 if (!File.Exists(filepath))
