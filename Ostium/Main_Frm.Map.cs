@@ -17,8 +17,6 @@ namespace Ostium
 {
     public partial class Main_Frm
     {
-        #region Maps_
-
         CoreWebView2Environment webViewEnvironment; // set by InitializeEnvironment
         MarkerColor Mkmarker = MarkerColor.Red;     // by default
 
@@ -1145,7 +1143,5 @@ namespace Ostium
                 senderror.ErrorLog("Error! UndoRoutePoint_Btn_Click: ", ex.ToString(), "Main_Frm", AppStart);
             }
         }
-
-        #endregion
     }
 }

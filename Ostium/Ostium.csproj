@@ -373,7 +373,7 @@
     <None Include="OOBai\_agent_ai_config.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <Content Include="MapView\map-config.json">
+    <Content Include="MapView\_map-config.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="MapView\web\index.html">

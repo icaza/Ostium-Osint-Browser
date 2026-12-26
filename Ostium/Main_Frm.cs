@@ -37,7 +37,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml;
-using System.Xml.Linq;
 using JsonException = System.Text.Json.JsonException;
 using JsonSerializer = System.Text.Json.JsonSerializer;
 
@@ -288,7 +287,7 @@ namespace Ostium
                     //      implementation is experimental, and WebView2 is not an isolated browser environment like Tor Browser.
                     // =============================================================================================================
 
-                    torMode = File.Exists(Path.Combine(AppStart, ".tor"));                    
+                    torMode = File.Exists(Path.Combine(AppStart, ".tor"));
 
                     await InitializeEnvironmentWebview();
 
@@ -1194,6 +1193,8 @@ namespace Ostium
             RFU(Path.Combine(FileDir, "url-constructor", "_construct_url.txt"), Path.Combine(FileDir, "url-constructor", "construct_url.txt"));
             RFU(Path.Combine(FileDir, "url-constructor", "_search-images.txt"), Path.Combine(FileDir, "url-constructor", "search-images.txt"));
             RFU(Path.Combine(FileDir, "_search_engine.conf"), Path.Combine(FileDir, "search_engine.conf"));
+            RFU(Path.Combine(AppStart, "config_TorArguments.conf"), Path.Combine(AppStart, "TorArguments.conf"));
+            RFU(Path.Combine(AppStart, "MapView", "_map-config.json"), Path.Combine(AppStart, "MapView", "map-config.json"));
 
             if (File.Exists(Path.Combine(FileDir, "url.txt")))
             {
@@ -1411,6 +1412,7 @@ namespace Ostium
             catch (Exception ex)
             {
                 MessageBox.Show($"WebView2 initialization failed: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (torMode) Environment.Exit(1);
                 return;
             }
 
@@ -1427,6 +1429,7 @@ namespace Ostium
             catch (Exception ex)
             {
                 MessageBox.Show($"Unable to initialize the embedded browser.: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (torMode) Environment.Exit(1);
                 return;
             }
 
@@ -2869,8 +2872,13 @@ namespace Ostium
                 }
                 else if (WebviewRedirect == 1)
                 {
-                    Class_Var.URL_WEBVIEW = Convert.ToString(uri);
-                    GoNewtab();
+                    if (torMode)
+                        WBrowse.Source = uri; // Webview_Frm has no Tor proxy
+                    else
+                    {
+                        Class_Var.URL_WEBVIEW = Convert.ToString(uri);
+                        GoNewtab();
+                    }
                 }
                 else if (WebviewRedirect == 2)
                 {
@@ -11025,6 +11033,12 @@ namespace Ostium
 
         async Task SendRequestAsync()
         {
+            if (torMode && ModeSelectl_Cbx.Text.IndexOf("cloud", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                ShowMessage("Cloud models are disabled in Tor mode.", MessageType.Warning);
+                return;
+            }
+
             if (!ValidateInputs())
                 return;
 
@@ -11403,7 +11417,7 @@ namespace Ostium
             btnHistoryPrev.Enabled = enabled && _conversationHistory.Count > 0 && _currentHistoryIndex < _conversationHistory.Count - 1;
             btnHistoryNext.Enabled = enabled && _currentHistoryIndex > 0;
             OpnPrompt_Btn.Enabled = enabled;
-            Agent_Fetch_Search.Enabled = enabled;
+            Agent_Fetch_Search.Enabled = enabled && !torMode;
             Agent_RSS_News_Local.Enabled = enabled;
             Agent_RSS_News_Cloud.Enabled = enabled;
             Agent_RSS_News_Promptsend.Enabled = enabled;
@@ -11592,6 +11606,12 @@ namespace Ostium
 
         async Task PerformWebSearchAsync()
         {
+            if (torMode)
+            {
+                ShowMessage("Cloud models are disabled in Tor mode.", MessageType.Warning);
+                return;
+            }
+
             if (!ValidateWebSearchInputs())
                 return;
 
@@ -11860,6 +11880,12 @@ namespace Ostium
 
         async Task PerformWebFetchAsync()
         {
+            if (torMode)
+            {
+                ShowMessage("Cloud models are disabled in Tor mode.", MessageType.Warning);
+                return;
+            }
+
             var url = txtPrompt.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(txtPrompt.Text))
@@ -12072,6 +12098,12 @@ namespace Ostium
 
         async Task PerformCloudChatAsync()
         {
+            if (torMode)
+            {
+                ShowMessage("Cloud models are disabled in Tor mode.", MessageType.Warning);
+                return;
+            }
+
             if (!ValidateCloudChatInputs())
                 return;
 
