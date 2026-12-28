@@ -245,6 +245,10 @@ This tool is an open-source software solution designed to meet the technical req
 
 **NetLog Viewer** is a fast, resource-efficient Windows Forms application for visualizing, analyzing, and inspecting Chromium and Microsoft Edge NetLog files (`chrome://net-export` and `edge://net-export`). [More](https://github.com/icaza/NetLogViewer)
 
+## 🟢 WikiMonitor
+
+Real-time monitoring of Wikipedia and Wikimedia changes for Windows. [Source stream:](https://stream.wikimedia.org/v2/stream/recentchange) Every request sends User-Agent: WikiMonitor/1.0 (https://veydunet.com; contact@veydunet.com) (defined in Core/AppInfo.cs). [More](https://github.com/icaza/WikiMonitor)
+
 ### Report a Bug or Suggest a Feature
 
 - [Open an issue](https://github.com/icaza/Ostium-Osint-Browser/issues)
