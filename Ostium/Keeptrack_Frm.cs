@@ -93,7 +93,8 @@ namespace Ostium
             var logger = new VisitLogger(Path.Combine(Keeptrack, TrackRecord_Cbx.Text));
             logger.LogVisit(@Class_Var.URL_URI, Tags_Txt.Text);
 
-            await FaviconLoad();
+            if (!File.Exists(Path.Combine(Application.StartupPath, ".tor")))
+                await FaviconLoad();
 
             Console.Beep(800, 200);
         }

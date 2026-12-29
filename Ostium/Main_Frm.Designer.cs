@@ -488,7 +488,7 @@
             this.panel20 = new System.Windows.Forms.Panel();
             this.Map_Tab = new System.Windows.Forms.TabPage();
             this.TempPointLoc_Lst = new System.Windows.Forms.ListBox();
-            this.GMap_Ctrl = new GMap.NET.WindowsForms.GMapControl();
+            this.Map_Ctrl = new Ostium.MapView.OsmMapControl();
             this.Map_Cmd_Pnl = new System.Windows.Forms.Panel();
             this.PointLoc_Lst = new System.Windows.Forms.ListBox();
             this.SaveGPX_Btn = new System.Windows.Forms.Button();
@@ -3361,20 +3361,10 @@
             this.GmapProvider_Cbx.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.GmapProvider_Cbx.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
             this.GmapProvider_Cbx.Items.AddRange(new object[] {
-            "BingHybridMap",
-            "BingMap",
-            "BingSatelliteMap",
-            "GoogleMap",
-            "GoogleSatelliteMap",
-            "GoogleTerrainMap",
-            "OpenCycleLandscapeMap",
-            "OpenCycleMap",
-            "OpenCycleTransportMap",
-            "WikiMapiaMap",
-            "ArcGIS_World_Street"});
+            "OpenStreetMap"});
             this.GmapProvider_Cbx.Name = "GmapProvider_Cbx";
             this.GmapProvider_Cbx.Size = new System.Drawing.Size(190, 23);
-            this.GmapProvider_Cbx.Text = "OpenCycleMap";
+            this.GmapProvider_Cbx.Text = "OpenStreetMap";
             this.GmapProvider_Cbx.SelectedIndexChanged += new System.EventHandler(this.GmapProvider_Cbx_SelectedIndexChanged);
             // 
             // toolStripLabel3
@@ -3448,7 +3438,7 @@
             this.KeywordMap_Txt.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(146)))), ((int)(((byte)(60)))));
             this.KeywordMap_Txt.Name = "KeywordMap_Txt";
             this.KeywordMap_Txt.Size = new System.Drawing.Size(100, 23);
-            this.KeywordMap_Txt.Text = "Adress";
+            this.KeywordMap_Txt.Text = "Address";
             // 
             // GoWord_Tls
             // 
@@ -5550,7 +5540,7 @@
             // 
             this.Map_Tab.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(30)))), ((int)(((byte)(35)))));
             this.Map_Tab.Controls.Add(this.TempPointLoc_Lst);
-            this.Map_Tab.Controls.Add(this.GMap_Ctrl);
+            this.Map_Tab.Controls.Add(this.Map_Ctrl);
             this.Map_Tab.Controls.Add(this.Map_Cmd_Pnl);
             this.Map_Tab.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
             this.Map_Tab.Location = new System.Drawing.Point(4, 38);
@@ -5571,32 +5561,14 @@
             this.TempPointLoc_Lst.TabIndex = 2;
             this.TempPointLoc_Lst.Visible = false;
             // 
-            // GMap_Ctrl
+            // Map_Ctrl
             // 
-            this.GMap_Ctrl.Bearing = 0F;
-            this.GMap_Ctrl.CanDragMap = true;
-            this.GMap_Ctrl.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.GMap_Ctrl.EmptyTileColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(39)))), ((int)(((byte)(46)))));
-            this.GMap_Ctrl.GrayScaleMode = false;
-            this.GMap_Ctrl.HelperLineOption = GMap.NET.WindowsForms.HelperLineOptions.DontShow;
-            this.GMap_Ctrl.LevelsKeepInMemory = 5;
-            this.GMap_Ctrl.Location = new System.Drawing.Point(0, 0);
-            this.GMap_Ctrl.MarkersEnabled = true;
-            this.GMap_Ctrl.MaxZoom = 20;
-            this.GMap_Ctrl.MinZoom = 1;
-            this.GMap_Ctrl.MouseWheelZoomEnabled = true;
-            this.GMap_Ctrl.MouseWheelZoomType = GMap.NET.MouseWheelZoomType.MousePositionAndCenter;
-            this.GMap_Ctrl.Name = "GMap_Ctrl";
-            this.GMap_Ctrl.NegativeMode = false;
-            this.GMap_Ctrl.PolygonsEnabled = true;
-            this.GMap_Ctrl.RetryLoadTile = 0;
-            this.GMap_Ctrl.RoutesEnabled = true;
-            this.GMap_Ctrl.ScaleMode = GMap.NET.WindowsForms.ScaleModes.Integer;
-            this.GMap_Ctrl.SelectedAreaFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(65)))), ((int)(((byte)(105)))), ((int)(((byte)(225)))));
-            this.GMap_Ctrl.ShowTileGridLines = false;
-            this.GMap_Ctrl.Size = new System.Drawing.Size(1126, 595);
-            this.GMap_Ctrl.TabIndex = 1;
-            this.GMap_Ctrl.Zoom = 1D;
+            this.Map_Ctrl.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(39)))), ((int)(((byte)(46)))));
+            this.Map_Ctrl.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.Map_Ctrl.Location = new System.Drawing.Point(0, 0);
+            this.Map_Ctrl.Name = "Map_Ctrl";
+            this.Map_Ctrl.Size = new System.Drawing.Size(1126, 595);
+            this.Map_Ctrl.TabIndex = 1;
             // 
             // Map_Cmd_Pnl
             // 
@@ -9215,7 +9187,7 @@
         private System.Windows.Forms.Button Db_OpnLink_Btn;
         private System.Windows.Forms.TabPage Map_Tab;
         private System.Windows.Forms.Panel Map_Cmd_Pnl;
-        private GMap.NET.WindowsForms.GMapControl GMap_Ctrl;
+        private Ostium.MapView.OsmMapControl Map_Ctrl;
         private System.Windows.Forms.ToolStripStatusLabel LatTCurrent_Status;
         private System.Windows.Forms.ToolStripStatusLabel Separator;
         private System.Windows.Forms.ToolStripStatusLabel LonGtCurrent_Status;

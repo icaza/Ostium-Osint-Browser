@@ -34,12 +34,11 @@ namespace Ostium
 
         void Webview_Frm_Load(object sender, EventArgs e)
         {
+            if (File.Exists(Path.Combine(AppStart, ".tor"))) { Close(); return; }
+
             userDataFolder = @Class_Var.USER_DATA_FOLDER;
 
             InitializeEnvironment();
-
-            WBrowsew.Source = new Uri(@Class_Var.URL_WEBVIEW);
-
             ///
             /// Loading default configuration URLs into a List
             /// 
@@ -51,8 +50,6 @@ namespace Ostium
         async void InitializeEnvironment()
         {
             var env = await CoreWebView2Environment.CreateAsync(browserExecutableFolder: null, userDataFolder: userDataFolder);
-            await WBrowsew.EnsureCoreWebView2Async(env);
-
             await WBrowsew.EnsureCoreWebView2Async(env);
 
             switch (@Class_Var.TRACKING)
@@ -83,6 +80,8 @@ namespace Ostium
                     TrackingLevel_Lbl.ForeColor = Color.Lime;
                     break;
             }
+
+            WBrowsew.Source = new Uri(@Class_Var.URL_WEBVIEW);
         }
 
         void WBrowsew_ContextMenuRequested(object sender, CoreWebView2ContextMenuRequestedEventArgs args)
