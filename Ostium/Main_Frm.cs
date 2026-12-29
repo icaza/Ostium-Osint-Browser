@@ -1400,8 +1400,7 @@ namespace Ostium
                 if (torMode)
                 {
                     // Load external Tor browser arguments |-> TorArguments.conf
-                    options.AdditionalBrowserArguments = LoadTorBrowserArguments("TorArguments.conf");
-
+                    options.AdditionalBrowserArguments = LoadTorBrowserArguments("TorArguments.conf"); // <= ! Don't forget to verify that the file exists before delivering the version with Tor.
                     // Set browser language
                     options.Language = "en-US";
                 }
@@ -9799,10 +9798,10 @@ namespace Ostium
 
         void TtsButton_Sts_ButtonClick(object sender, EventArgs e)
         {
-            bool torMode = File.Exists(Path.Combine(AppStart, ".tor"));
-
             if (!torMode)
                 GoBrowser(URLtxt_Status.Text, 1);
+            else
+                MessageBox.Show("This feature is not available when Tor mode is enabled!", "Disabled", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         async void TtsButton_Sts_DropDownItemClicked(object sender, ToolStripItemClickedEventArgs e)

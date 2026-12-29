@@ -52,8 +52,6 @@ namespace Ostium
             var env = await CoreWebView2Environment.CreateAsync(browserExecutableFolder: null, userDataFolder: userDataFolder);
             await WBrowsew.EnsureCoreWebView2Async(env);
 
-            await WBrowsew.EnsureCoreWebView2Async(env);
-
             switch (@Class_Var.TRACKING)
             {
                 case "None":
