@@ -4206,7 +4206,7 @@
             this.Rss_Tab.Controls.Add(this.Speak_Pnl);
             this.Rss_Tab.Location = new System.Drawing.Point(4, 38);
             this.Rss_Tab.Name = "Rss_Tab";
-            this.Rss_Tab.Size = new System.Drawing.Size(1326, 597);
+            this.Rss_Tab.Size = new System.Drawing.Size(1326, 595);
             this.Rss_Tab.TabIndex = 6;
             this.Rss_Tab.Text = "RSS";
             // 
@@ -4227,7 +4227,7 @@
             // 
             this.splitContain_Rss.Panel2.Controls.Add(this.CountBlockFeed_Lst);
             this.splitContain_Rss.Panel2.Controls.Add(this.WBrowsefeed);
-            this.splitContain_Rss.Size = new System.Drawing.Size(1326, 547);
+            this.splitContain_Rss.Size = new System.Drawing.Size(1326, 545);
             this.splitContain_Rss.SplitterDistance = 227;
             this.splitContain_Rss.TabIndex = 5;
             // 
@@ -4282,7 +4282,7 @@
             this.WBrowsefeed.Dock = System.Windows.Forms.DockStyle.Fill;
             this.WBrowsefeed.Location = new System.Drawing.Point(0, 0);
             this.WBrowsefeed.Name = "WBrowsefeed";
-            this.WBrowsefeed.Size = new System.Drawing.Size(1326, 547);
+            this.WBrowsefeed.Size = new System.Drawing.Size(1326, 545);
             this.WBrowsefeed.TabIndex = 4;
             this.WBrowsefeed.ZoomFactor = 1D;
             // 
@@ -4489,7 +4489,7 @@
             this.Data_Tab.Location = new System.Drawing.Point(4, 38);
             this.Data_Tab.Name = "Data_Tab";
             this.Data_Tab.Padding = new System.Windows.Forms.Padding(3);
-            this.Data_Tab.Size = new System.Drawing.Size(1326, 597);
+            this.Data_Tab.Size = new System.Drawing.Size(1326, 595);
             this.Data_Tab.TabIndex = 5;
             this.Data_Tab.Text = "DATA";
             // 
@@ -4501,7 +4501,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(3, 98);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1320, 496);
+            this.panel1.Size = new System.Drawing.Size(1320, 494);
             this.panel1.TabIndex = 6;
             // 
             // DataValue_Lst
@@ -4515,7 +4515,7 @@
             this.DataValue_Lst.ItemHeight = 15;
             this.DataValue_Lst.Location = new System.Drawing.Point(381, 0);
             this.DataValue_Lst.Name = "DataValue_Lst";
-            this.DataValue_Lst.Size = new System.Drawing.Size(939, 496);
+            this.DataValue_Lst.Size = new System.Drawing.Size(939, 494);
             this.DataValue_Lst.TabIndex = 5;
             this.DataValue_Lst.SelectedIndexChanged += new System.EventHandler(this.DataValue_Lst_SelectedIndexChanged);
             // 
@@ -4529,7 +4529,7 @@
             this.DataTable_Lst.ItemHeight = 15;
             this.DataTable_Lst.Location = new System.Drawing.Point(182, 0);
             this.DataTable_Lst.Name = "DataTable_Lst";
-            this.DataTable_Lst.Size = new System.Drawing.Size(199, 496);
+            this.DataTable_Lst.Size = new System.Drawing.Size(199, 494);
             this.DataTable_Lst.TabIndex = 4;
             this.DataTable_Lst.SelectedIndexChanged += new System.EventHandler(this.DataTable_Lst_SelectedIndexChanged);
             // 
@@ -4544,7 +4544,7 @@
             this.DataBaze_Lst.Location = new System.Drawing.Point(0, 0);
             this.DataBaze_Lst.Margin = new System.Windows.Forms.Padding(30);
             this.DataBaze_Lst.Name = "DataBaze_Lst";
-            this.DataBaze_Lst.Size = new System.Drawing.Size(182, 496);
+            this.DataBaze_Lst.Size = new System.Drawing.Size(182, 494);
             this.DataBaze_Lst.TabIndex = 1;
             this.DataBaze_Lst.SelectedIndexChanged += new System.EventHandler(this.DataBaze_Lst_SelectedIndexChanged);
             // 
@@ -4941,7 +4941,7 @@
             this.Workflow_Tab.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
             this.Workflow_Tab.Location = new System.Drawing.Point(4, 38);
             this.Workflow_Tab.Name = "Workflow_Tab";
-            this.Workflow_Tab.Size = new System.Drawing.Size(1326, 597);
+            this.Workflow_Tab.Size = new System.Drawing.Size(1326, 595);
             this.Workflow_Tab.TabIndex = 7;
             this.Workflow_Tab.Text = "WORKFLOW";
             // 
@@ -4958,7 +4958,7 @@
             this.tableLayoutPanel1.RowCount = 2;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(354, 597);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(354, 595);
             this.tableLayoutPanel1.TabIndex = 25;
             // 
             // groupBox2
@@ -4968,9 +4968,9 @@
             this.groupBox2.Controls.Add(this.PanelWrkButtonModel_Pnl);
             this.groupBox2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupBox2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
-            this.groupBox2.Location = new System.Drawing.Point(3, 301);
+            this.groupBox2.Location = new System.Drawing.Point(3, 300);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(348, 293);
+            this.groupBox2.Size = new System.Drawing.Size(348, 292);
             this.groupBox2.TabIndex = 21;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Select model";
@@ -4986,7 +4986,7 @@
             this.ModelList_Lst.ItemHeight = 15;
             this.ModelList_Lst.Location = new System.Drawing.Point(3, 19);
             this.ModelList_Lst.Name = "ModelList_Lst";
-            this.ModelList_Lst.Size = new System.Drawing.Size(342, 241);
+            this.ModelList_Lst.Size = new System.Drawing.Size(342, 240);
             this.ModelList_Lst.TabIndex = 0;
             this.ModelList_Lst.SelectedIndexChanged += new System.EventHandler(this.ModelList_Lst_SelectedIndexChanged);
             // 
@@ -4995,7 +4995,7 @@
             this.PanelWrkButtonModel_Pnl.Controls.Add(this.ModelDelete_Btn);
             this.PanelWrkButtonModel_Pnl.Controls.Add(this.ModelEdit_Btn);
             this.PanelWrkButtonModel_Pnl.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.PanelWrkButtonModel_Pnl.Location = new System.Drawing.Point(3, 260);
+            this.PanelWrkButtonModel_Pnl.Location = new System.Drawing.Point(3, 259);
             this.PanelWrkButtonModel_Pnl.Name = "PanelWrkButtonModel_Pnl";
             this.PanelWrkButtonModel_Pnl.Size = new System.Drawing.Size(342, 30);
             this.PanelWrkButtonModel_Pnl.TabIndex = 20;
@@ -5051,7 +5051,7 @@
             this.groupBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
             this.groupBox1.Location = new System.Drawing.Point(3, 3);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(348, 292);
+            this.groupBox1.Size = new System.Drawing.Size(348, 291);
             this.groupBox1.TabIndex = 20;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Create a model";
@@ -5093,7 +5093,7 @@
             this.ModelItem_Txt.SelectionColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(59)))), ((int)(((byte)(130)))), ((int)(((byte)(246)))));
             this.ModelItem_Txt.ServiceColors = ((FastColoredTextBoxNS.ServiceColors)(resources.GetObject("ModelItem_Txt.ServiceColors")));
             this.ModelItem_Txt.ServiceLinesColor = System.Drawing.Color.FromArgb(((int)(((byte)(58)))), ((int)(((byte)(62)))), ((int)(((byte)(72)))));
-            this.ModelItem_Txt.Size = new System.Drawing.Size(342, 185);
+            this.ModelItem_Txt.Size = new System.Drawing.Size(342, 184);
             this.ModelItem_Txt.TabIndex = 15;
             this.ModelItem_Txt.Zoom = 100;
             // 
@@ -5162,7 +5162,7 @@
             this.ModelCreate_Btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.ModelCreate_Btn.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ModelCreate_Btn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
-            this.ModelCreate_Btn.Location = new System.Drawing.Point(3, 259);
+            this.ModelCreate_Btn.Location = new System.Drawing.Point(3, 258);
             this.ModelCreate_Btn.Name = "ModelCreate_Btn";
             this.ModelCreate_Btn.Size = new System.Drawing.Size(342, 30);
             this.ModelCreate_Btn.TabIndex = 18;
@@ -5176,7 +5176,7 @@
             this.panel13.Dock = System.Windows.Forms.DockStyle.Right;
             this.panel13.Location = new System.Drawing.Point(1076, 0);
             this.panel13.Name = "panel13";
-            this.panel13.Size = new System.Drawing.Size(5, 597);
+            this.panel13.Size = new System.Drawing.Size(5, 595);
             this.panel13.TabIndex = 26;
             // 
             // panel12
@@ -5185,7 +5185,7 @@
             this.panel12.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel12.Location = new System.Drawing.Point(712, 0);
             this.panel12.Name = "panel12";
-            this.panel12.Size = new System.Drawing.Size(10, 597);
+            this.panel12.Size = new System.Drawing.Size(10, 595);
             this.panel12.TabIndex = 24;
             // 
             // Itemwf_Cbx
@@ -5207,7 +5207,7 @@
             this.panel17.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel17.Location = new System.Drawing.Point(523, 0);
             this.panel17.Name = "panel17";
-            this.panel17.Size = new System.Drawing.Size(189, 597);
+            this.panel17.Size = new System.Drawing.Size(189, 595);
             this.panel17.TabIndex = 28;
             // 
             // StatWorkflow_Lst
@@ -5221,7 +5221,7 @@
             this.StatWorkflow_Lst.ItemHeight = 15;
             this.StatWorkflow_Lst.Location = new System.Drawing.Point(0, 10);
             this.StatWorkflow_Lst.Name = "StatWorkflow_Lst";
-            this.StatWorkflow_Lst.Size = new System.Drawing.Size(189, 587);
+            this.StatWorkflow_Lst.Size = new System.Drawing.Size(189, 585);
             this.StatWorkflow_Lst.TabIndex = 19;
             this.StatWorkflow_Lst.SelectedIndexChanged += new System.EventHandler(this.StatWorkflow_Lst_SelectedIndexChanged);
             // 
@@ -5239,7 +5239,7 @@
             this.panel16.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel16.Location = new System.Drawing.Point(513, 0);
             this.panel16.Name = "panel16";
-            this.panel16.Size = new System.Drawing.Size(10, 597);
+            this.panel16.Size = new System.Drawing.Size(10, 595);
             this.panel16.TabIndex = 27;
             // 
             // panel2
@@ -5254,7 +5254,7 @@
             this.panel2.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel2.Location = new System.Drawing.Point(10, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(503, 597);
+            this.panel2.Size = new System.Drawing.Size(503, 595);
             this.panel2.TabIndex = 15;
             // 
             // ProjectOpn_Lst
@@ -5267,7 +5267,7 @@
             this.ProjectOpn_Lst.ItemHeight = 15;
             this.ProjectOpn_Lst.Location = new System.Drawing.Point(0, 36);
             this.ProjectOpn_Lst.Name = "ProjectOpn_Lst";
-            this.ProjectOpn_Lst.Size = new System.Drawing.Size(503, 170);
+            this.ProjectOpn_Lst.Size = new System.Drawing.Size(503, 168);
             this.ProjectOpn_Lst.TabIndex = 2;
             this.ProjectOpn_Lst.SelectedIndexChanged += new System.EventHandler(this.ProjectOpn_Lst_SelectedIndexChanged);
             // 
@@ -5345,7 +5345,7 @@
             // 
             this.panel4.Controls.Add(this.label2);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel4.Location = new System.Drawing.Point(0, 206);
+            this.panel4.Location = new System.Drawing.Point(0, 204);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(503, 33);
             this.panel4.TabIndex = 13;
@@ -5390,7 +5390,7 @@
             this.AddItemswf_Txt.IndentBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(25)))), ((int)(((byte)(30)))));
             this.AddItemswf_Txt.IsReplaceMode = false;
             this.AddItemswf_Txt.LineNumberColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(155)))), ((int)(((byte)(168)))));
-            this.AddItemswf_Txt.Location = new System.Drawing.Point(0, 239);
+            this.AddItemswf_Txt.Location = new System.Drawing.Point(0, 237);
             this.AddItemswf_Txt.Name = "AddItemswf_Txt";
             this.AddItemswf_Txt.PaddingBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(22)))), ((int)(((byte)(26)))));
             this.AddItemswf_Txt.Paddings = new System.Windows.Forms.Padding(0);
@@ -5412,7 +5412,7 @@
             this.CreateXMLwf_btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.CreateXMLwf_btn.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.CreateXMLwf_btn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
-            this.CreateXMLwf_btn.Location = new System.Drawing.Point(0, 529);
+            this.CreateXMLwf_btn.Location = new System.Drawing.Point(0, 527);
             this.CreateXMLwf_btn.Name = "CreateXMLwf_btn";
             this.CreateXMLwf_btn.Size = new System.Drawing.Size(503, 31);
             this.CreateXMLwf_btn.TabIndex = 4;
@@ -5425,7 +5425,7 @@
             this.panel7.Controls.Add(this.AddItemwf_Btn);
             this.panel7.Controls.Add(this.AddSingleItemswf_Txt);
             this.panel7.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel7.Location = new System.Drawing.Point(0, 560);
+            this.panel7.Location = new System.Drawing.Point(0, 558);
             this.panel7.Name = "panel7";
             this.panel7.Size = new System.Drawing.Size(503, 37);
             this.panel7.TabIndex = 16;
@@ -5467,7 +5467,7 @@
             this.panel11.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel11.Location = new System.Drawing.Point(0, 0);
             this.panel11.Name = "panel11";
-            this.panel11.Size = new System.Drawing.Size(10, 597);
+            this.panel11.Size = new System.Drawing.Size(10, 595);
             this.panel11.TabIndex = 23;
             // 
             // panel19
@@ -5480,7 +5480,7 @@
             this.panel19.Dock = System.Windows.Forms.DockStyle.Right;
             this.panel19.Location = new System.Drawing.Point(1081, 0);
             this.panel19.Name = "panel19";
-            this.panel19.Size = new System.Drawing.Size(245, 597);
+            this.panel19.Size = new System.Drawing.Size(245, 595);
             this.panel19.TabIndex = 29;
             // 
             // TmpFile_Txt
@@ -5504,7 +5504,7 @@
             this.Timeline_Lst.ItemHeight = 15;
             this.Timeline_Lst.Location = new System.Drawing.Point(0, 10);
             this.Timeline_Lst.Name = "Timeline_Lst";
-            this.Timeline_Lst.Size = new System.Drawing.Size(245, 564);
+            this.Timeline_Lst.Size = new System.Drawing.Size(245, 562);
             this.Timeline_Lst.TabIndex = 22;
             this.Timeline_Lst.SelectedIndexChanged += new System.EventHandler(this.Timeline_Lst_SelectedIndexChanged);
             // 
@@ -5519,7 +5519,7 @@
             this.ResetTimeline_Btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.ResetTimeline_Btn.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ResetTimeline_Btn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
-            this.ResetTimeline_Btn.Location = new System.Drawing.Point(0, 574);
+            this.ResetTimeline_Btn.Location = new System.Drawing.Point(0, 572);
             this.ResetTimeline_Btn.Name = "ResetTimeline_Btn";
             this.ResetTimeline_Btn.Size = new System.Drawing.Size(245, 23);
             this.ResetTimeline_Btn.TabIndex = 24;
@@ -5545,7 +5545,7 @@
             this.Map_Tab.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
             this.Map_Tab.Location = new System.Drawing.Point(4, 38);
             this.Map_Tab.Name = "Map_Tab";
-            this.Map_Tab.Size = new System.Drawing.Size(1326, 597);
+            this.Map_Tab.Size = new System.Drawing.Size(1326, 595);
             this.Map_Tab.TabIndex = 9;
             this.Map_Tab.Text = "MAP";
             // 
@@ -5567,7 +5567,7 @@
             this.Map_Ctrl.Dock = System.Windows.Forms.DockStyle.Fill;
             this.Map_Ctrl.Location = new System.Drawing.Point(0, 0);
             this.Map_Ctrl.Name = "Map_Ctrl";
-            this.Map_Ctrl.Size = new System.Drawing.Size(1126, 597);
+            this.Map_Ctrl.Size = new System.Drawing.Size(1126, 595);
             this.Map_Ctrl.TabIndex = 1;
             // 
             // Map_Cmd_Pnl
@@ -5587,7 +5587,7 @@
             this.Map_Cmd_Pnl.Dock = System.Windows.Forms.DockStyle.Right;
             this.Map_Cmd_Pnl.Location = new System.Drawing.Point(1126, 0);
             this.Map_Cmd_Pnl.Name = "Map_Cmd_Pnl";
-            this.Map_Cmd_Pnl.Size = new System.Drawing.Size(200, 597);
+            this.Map_Cmd_Pnl.Size = new System.Drawing.Size(200, 595);
             this.Map_Cmd_Pnl.TabIndex = 0;
             this.Map_Cmd_Pnl.Visible = false;
             // 
@@ -5602,7 +5602,7 @@
             this.PointLoc_Lst.ItemHeight = 15;
             this.PointLoc_Lst.Location = new System.Drawing.Point(0, 145);
             this.PointLoc_Lst.Name = "PointLoc_Lst";
-            this.PointLoc_Lst.Size = new System.Drawing.Size(200, 257);
+            this.PointLoc_Lst.Size = new System.Drawing.Size(200, 255);
             this.PointLoc_Lst.TabIndex = 18;
             this.PointLoc_Lst.SelectedIndexChanged += new System.EventHandler(this.PointLoc_Lst_SelectedIndexChanged);
             // 
@@ -5617,7 +5617,7 @@
             this.SaveGPX_Btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.SaveGPX_Btn.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.SaveGPX_Btn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
-            this.SaveGPX_Btn.Location = new System.Drawing.Point(0, 402);
+            this.SaveGPX_Btn.Location = new System.Drawing.Point(0, 400);
             this.SaveGPX_Btn.Name = "SaveGPX_Btn";
             this.SaveGPX_Btn.Size = new System.Drawing.Size(200, 30);
             this.SaveGPX_Btn.TabIndex = 26;
@@ -5654,7 +5654,7 @@
             this.AddNewLoc_Btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.AddNewLoc_Btn.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.AddNewLoc_Btn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
-            this.AddNewLoc_Btn.Location = new System.Drawing.Point(0, 432);
+            this.AddNewLoc_Btn.Location = new System.Drawing.Point(0, 430);
             this.AddNewLoc_Btn.Name = "AddNewLoc_Btn";
             this.AddNewLoc_Btn.Size = new System.Drawing.Size(200, 30);
             this.AddNewLoc_Btn.TabIndex = 17;
@@ -5735,7 +5735,7 @@
             this.PointRoute_Lst.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(146)))), ((int)(((byte)(60)))));
             this.PointRoute_Lst.FormattingEnabled = true;
             this.PointRoute_Lst.ItemHeight = 15;
-            this.PointRoute_Lst.Location = new System.Drawing.Point(0, 462);
+            this.PointRoute_Lst.Location = new System.Drawing.Point(0, 460);
             this.PointRoute_Lst.Name = "PointRoute_Lst";
             this.PointRoute_Lst.Size = new System.Drawing.Size(200, 105);
             this.PointRoute_Lst.TabIndex = 27;
@@ -5753,7 +5753,7 @@
             this.SaveRoute_Btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.SaveRoute_Btn.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.SaveRoute_Btn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
-            this.SaveRoute_Btn.Location = new System.Drawing.Point(0, 567);
+            this.SaveRoute_Btn.Location = new System.Drawing.Point(0, 565);
             this.SaveRoute_Btn.Name = "SaveRoute_Btn";
             this.SaveRoute_Btn.Size = new System.Drawing.Size(200, 30);
             this.SaveRoute_Btn.TabIndex = 25;
@@ -5780,7 +5780,7 @@
             this.Json_Tab.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
             this.Json_Tab.Location = new System.Drawing.Point(4, 38);
             this.Json_Tab.Name = "Json_Tab";
-            this.Json_Tab.Size = new System.Drawing.Size(1326, 597);
+            this.Json_Tab.Size = new System.Drawing.Size(1326, 595);
             this.Json_Tab.TabIndex = 10;
             this.Json_Tab.Text = "JSON";
             // 
@@ -5793,7 +5793,7 @@
             this.WbOutB.Dock = System.Windows.Forms.DockStyle.Fill;
             this.WbOutB.Location = new System.Drawing.Point(0, 320);
             this.WbOutB.Name = "WbOutB";
-            this.WbOutB.Size = new System.Drawing.Size(1126, 255);
+            this.WbOutB.Size = new System.Drawing.Size(1126, 253);
             this.WbOutB.TabIndex = 15;
             this.WbOutB.ZoomFactor = 1D;
             // 
@@ -5983,7 +5983,7 @@
             this.JsonList_Pnl.Dock = System.Windows.Forms.DockStyle.Right;
             this.JsonList_Pnl.Location = new System.Drawing.Point(1126, 106);
             this.JsonList_Pnl.Name = "JsonList_Pnl";
-            this.JsonList_Pnl.Size = new System.Drawing.Size(200, 469);
+            this.JsonList_Pnl.Size = new System.Drawing.Size(200, 467);
             this.JsonList_Pnl.TabIndex = 8;
             this.JsonList_Pnl.Visible = false;
             // 
@@ -5998,7 +5998,7 @@
             this.TableJson_Lst.ItemHeight = 15;
             this.TableJson_Lst.Location = new System.Drawing.Point(0, 32);
             this.TableJson_Lst.Name = "TableJson_Lst";
-            this.TableJson_Lst.Size = new System.Drawing.Size(200, 437);
+            this.TableJson_Lst.Size = new System.Drawing.Size(200, 435);
             this.TableJson_Lst.TabIndex = 25;
             this.TableJson_Lst.SelectedIndexChanged += new System.EventHandler(this.TableJson_Lst_SelectedIndexChanged);
             // 
@@ -6311,7 +6311,7 @@
             this.JsonUsrAgt_Txt.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.JsonUsrAgt_Txt.Font = new System.Drawing.Font("Consolas", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.JsonUsrAgt_Txt.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(191)))), ((int)(((byte)(36)))));
-            this.JsonUsrAgt_Txt.Location = new System.Drawing.Point(0, 575);
+            this.JsonUsrAgt_Txt.Location = new System.Drawing.Point(0, 573);
             this.JsonUsrAgt_Txt.Name = "JsonUsrAgt_Txt";
             this.JsonUsrAgt_Txt.Size = new System.Drawing.Size(1326, 22);
             this.JsonUsrAgt_Txt.TabIndex = 0;
@@ -6500,7 +6500,7 @@
             this.OOBai_Tab.Controls.Add(this.Panel_Left_Oobai);
             this.OOBai_Tab.Location = new System.Drawing.Point(4, 38);
             this.OOBai_Tab.Name = "OOBai_Tab";
-            this.OOBai_Tab.Size = new System.Drawing.Size(1326, 597);
+            this.OOBai_Tab.Size = new System.Drawing.Size(1326, 595);
             this.OOBai_Tab.TabIndex = 11;
             this.OOBai_Tab.Text = "OOBai";
             // 
@@ -6515,7 +6515,7 @@
             this.Panel_Right_Oobai.Dock = System.Windows.Forms.DockStyle.Fill;
             this.Panel_Right_Oobai.Location = new System.Drawing.Point(631, 0);
             this.Panel_Right_Oobai.Name = "Panel_Right_Oobai";
-            this.Panel_Right_Oobai.Size = new System.Drawing.Size(695, 597);
+            this.Panel_Right_Oobai.Size = new System.Drawing.Size(695, 595);
             this.Panel_Right_Oobai.TabIndex = 14;
             // 
             // Panel_Right_Middle_Oobai
@@ -6524,7 +6524,7 @@
             this.Panel_Right_Middle_Oobai.Dock = System.Windows.Forms.DockStyle.Fill;
             this.Panel_Right_Middle_Oobai.Location = new System.Drawing.Point(0, 128);
             this.Panel_Right_Middle_Oobai.Name = "Panel_Right_Middle_Oobai";
-            this.Panel_Right_Middle_Oobai.Size = new System.Drawing.Size(695, 429);
+            this.Panel_Right_Middle_Oobai.Size = new System.Drawing.Size(695, 427);
             this.Panel_Right_Middle_Oobai.TabIndex = 26;
             // 
             // rtbResponse
@@ -6537,7 +6537,7 @@
             this.rtbResponse.Location = new System.Drawing.Point(0, 0);
             this.rtbResponse.Name = "rtbResponse";
             this.rtbResponse.ReadOnly = true;
-            this.rtbResponse.Size = new System.Drawing.Size(695, 429);
+            this.rtbResponse.Size = new System.Drawing.Size(695, 427);
             this.rtbResponse.TabIndex = 4;
             this.rtbResponse.Text = "";
             // 
@@ -6552,7 +6552,7 @@
             // panel36
             // 
             this.panel36.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel36.Location = new System.Drawing.Point(0, 557);
+            this.panel36.Location = new System.Drawing.Point(0, 555);
             this.panel36.Name = "panel36";
             this.panel36.Size = new System.Drawing.Size(695, 5);
             this.panel36.TabIndex = 24;
@@ -6565,7 +6565,7 @@
             this.Panel_Right_Bottom_Oobai.Controls.Add(this.Copy_Btn);
             this.Panel_Right_Bottom_Oobai.Controls.Add(this.Export_Btn);
             this.Panel_Right_Bottom_Oobai.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.Panel_Right_Bottom_Oobai.Location = new System.Drawing.Point(0, 562);
+            this.Panel_Right_Bottom_Oobai.Location = new System.Drawing.Point(0, 560);
             this.Panel_Right_Bottom_Oobai.Name = "Panel_Right_Bottom_Oobai";
             this.Panel_Right_Bottom_Oobai.Size = new System.Drawing.Size(695, 30);
             this.Panel_Right_Bottom_Oobai.TabIndex = 23;
@@ -6726,7 +6726,7 @@
             // panel37
             // 
             this.panel37.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel37.Location = new System.Drawing.Point(0, 592);
+            this.panel37.Location = new System.Drawing.Point(0, 590);
             this.panel37.Name = "panel37";
             this.panel37.Size = new System.Drawing.Size(695, 5);
             this.panel37.TabIndex = 25;
@@ -6900,7 +6900,7 @@
             this.panel39.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel39.Location = new System.Drawing.Point(624, 0);
             this.panel39.Name = "panel39";
-            this.panel39.Size = new System.Drawing.Size(7, 597);
+            this.panel39.Size = new System.Drawing.Size(7, 595);
             this.panel39.TabIndex = 24;
             // 
             // Panel_Left_Oobai
@@ -6916,7 +6916,7 @@
             this.Panel_Left_Oobai.Dock = System.Windows.Forms.DockStyle.Left;
             this.Panel_Left_Oobai.Location = new System.Drawing.Point(0, 0);
             this.Panel_Left_Oobai.Name = "Panel_Left_Oobai";
-            this.Panel_Left_Oobai.Size = new System.Drawing.Size(624, 597);
+            this.Panel_Left_Oobai.Size = new System.Drawing.Size(624, 595);
             this.Panel_Left_Oobai.TabIndex = 23;
             // 
             // Panel_Middle_Top_Oobai
@@ -6925,7 +6925,7 @@
             this.Panel_Middle_Top_Oobai.Dock = System.Windows.Forms.DockStyle.Fill;
             this.Panel_Middle_Top_Oobai.Location = new System.Drawing.Point(0, 128);
             this.Panel_Middle_Top_Oobai.Name = "Panel_Middle_Top_Oobai";
-            this.Panel_Middle_Top_Oobai.Size = new System.Drawing.Size(624, 400);
+            this.Panel_Middle_Top_Oobai.Size = new System.Drawing.Size(624, 398);
             this.Panel_Middle_Top_Oobai.TabIndex = 25;
             // 
             // txtPrompt
@@ -6939,13 +6939,13 @@
             this.txtPrompt.Multiline = true;
             this.txtPrompt.Name = "txtPrompt";
             this.txtPrompt.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtPrompt.Size = new System.Drawing.Size(624, 400);
+            this.txtPrompt.Size = new System.Drawing.Size(624, 398);
             this.txtPrompt.TabIndex = 3;
             // 
             // panel41
             // 
             this.panel41.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel41.Location = new System.Drawing.Point(0, 528);
+            this.panel41.Location = new System.Drawing.Point(0, 526);
             this.panel41.Name = "panel41";
             this.panel41.Size = new System.Drawing.Size(624, 5);
             this.panel41.TabIndex = 31;
@@ -7024,7 +7024,7 @@
             this.Panel_Middle_BottomT_Oobai.Controls.Add(this.ClearPrompt_Btn);
             this.Panel_Middle_BottomT_Oobai.Controls.Add(this.Cancel_Btn);
             this.Panel_Middle_BottomT_Oobai.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.Panel_Middle_BottomT_Oobai.Location = new System.Drawing.Point(0, 533);
+            this.Panel_Middle_BottomT_Oobai.Location = new System.Drawing.Point(0, 531);
             this.Panel_Middle_BottomT_Oobai.Name = "Panel_Middle_BottomT_Oobai";
             this.Panel_Middle_BottomT_Oobai.Size = new System.Drawing.Size(624, 25);
             this.Panel_Middle_BottomT_Oobai.TabIndex = 27;
@@ -7264,7 +7264,7 @@
             // panel35
             // 
             this.panel35.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel35.Location = new System.Drawing.Point(0, 558);
+            this.panel35.Location = new System.Drawing.Point(0, 556);
             this.panel35.Name = "panel35";
             this.panel35.Size = new System.Drawing.Size(624, 5);
             this.panel35.TabIndex = 28;
@@ -7275,7 +7275,7 @@
             this.Panel_Left_Bottom_Oobai.Controls.Add(this.WebCloud);
             this.Panel_Left_Bottom_Oobai.Controls.Add(this.panel34);
             this.Panel_Left_Bottom_Oobai.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.Panel_Left_Bottom_Oobai.Location = new System.Drawing.Point(0, 563);
+            this.Panel_Left_Bottom_Oobai.Location = new System.Drawing.Point(0, 561);
             this.Panel_Left_Bottom_Oobai.Name = "Panel_Left_Bottom_Oobai";
             this.Panel_Left_Bottom_Oobai.Size = new System.Drawing.Size(624, 34);
             this.Panel_Left_Bottom_Oobai.TabIndex = 26;
@@ -7329,7 +7329,7 @@
             this.Options_Tab.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
             this.Options_Tab.Location = new System.Drawing.Point(4, 38);
             this.Options_Tab.Name = "Options_Tab";
-            this.Options_Tab.Size = new System.Drawing.Size(1326, 597);
+            this.Options_Tab.Size = new System.Drawing.Size(1326, 595);
             this.Options_Tab.TabIndex = 8;
             this.Options_Tab.Text = "OPTIONS";
             // 
@@ -7341,7 +7341,7 @@
             this.Panel_WorkspaceSize.Dock = System.Windows.Forms.DockStyle.Fill;
             this.Panel_WorkspaceSize.Location = new System.Drawing.Point(988, 10);
             this.Panel_WorkspaceSize.Name = "Panel_WorkspaceSize";
-            this.Panel_WorkspaceSize.Size = new System.Drawing.Size(328, 577);
+            this.Panel_WorkspaceSize.Size = new System.Drawing.Size(328, 575);
             this.Panel_WorkspaceSize.TabIndex = 26;
             // 
             // groupBox5
@@ -7352,7 +7352,7 @@
             this.groupBox5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(146)))), ((int)(((byte)(60)))));
             this.groupBox5.Location = new System.Drawing.Point(0, 62);
             this.groupBox5.Name = "groupBox5";
-            this.groupBox5.Size = new System.Drawing.Size(328, 515);
+            this.groupBox5.Size = new System.Drawing.Size(328, 513);
             this.groupBox5.TabIndex = 19;
             this.groupBox5.TabStop = false;
             this.groupBox5.Text = "Workspace Size";
@@ -7393,7 +7393,7 @@
             this.PanelOptDir_Pnl.Dock = System.Windows.Forms.DockStyle.Fill;
             this.PanelOptDir_Pnl.Location = new System.Drawing.Point(3, 19);
             this.PanelOptDir_Pnl.Name = "PanelOptDir_Pnl";
-            this.PanelOptDir_Pnl.Size = new System.Drawing.Size(322, 493);
+            this.PanelOptDir_Pnl.Size = new System.Drawing.Size(322, 491);
             this.PanelOptDir_Pnl.TabIndex = 24;
             // 
             // KeepTrackDir_Lbl
@@ -7795,7 +7795,7 @@
             this.panel26.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel26.Location = new System.Drawing.Point(978, 10);
             this.panel26.Name = "panel26";
-            this.panel26.Size = new System.Drawing.Size(10, 577);
+            this.panel26.Size = new System.Drawing.Size(10, 575);
             this.panel26.TabIndex = 27;
             // 
             // Panel_ConfigFiles
@@ -7805,7 +7805,7 @@
             this.Panel_ConfigFiles.Dock = System.Windows.Forms.DockStyle.Left;
             this.Panel_ConfigFiles.Location = new System.Drawing.Point(734, 10);
             this.Panel_ConfigFiles.Name = "Panel_ConfigFiles";
-            this.Panel_ConfigFiles.Size = new System.Drawing.Size(244, 577);
+            this.Panel_ConfigFiles.Size = new System.Drawing.Size(244, 575);
             this.Panel_ConfigFiles.TabIndex = 28;
             // 
             // groupBox6
@@ -7819,7 +7819,7 @@
             this.groupBox6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(146)))), ((int)(((byte)(60)))));
             this.groupBox6.Location = new System.Drawing.Point(0, 370);
             this.groupBox6.Name = "groupBox6";
-            this.groupBox6.Size = new System.Drawing.Size(244, 207);
+            this.groupBox6.Size = new System.Drawing.Size(244, 205);
             this.groupBox6.TabIndex = 19;
             this.groupBox6.TabStop = false;
             this.groupBox6.Text = "other";
@@ -8064,7 +8064,7 @@
             this.panel25.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel25.Location = new System.Drawing.Point(724, 10);
             this.panel25.Name = "panel25";
-            this.panel25.Size = new System.Drawing.Size(10, 577);
+            this.panel25.Size = new System.Drawing.Size(10, 575);
             this.panel25.TabIndex = 25;
             // 
             // Panel_ConfigXml
@@ -8075,7 +8075,7 @@
             this.Panel_ConfigXml.Dock = System.Windows.Forms.DockStyle.Left;
             this.Panel_ConfigXml.Location = new System.Drawing.Point(10, 10);
             this.Panel_ConfigXml.Name = "Panel_ConfigXml";
-            this.Panel_ConfigXml.Size = new System.Drawing.Size(714, 577);
+            this.Panel_ConfigXml.Size = new System.Drawing.Size(714, 575);
             this.Panel_ConfigXml.TabIndex = 24;
             // 
             // groupBox3
@@ -8085,7 +8085,7 @@
             this.groupBox3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(146)))), ((int)(((byte)(60)))));
             this.groupBox3.Location = new System.Drawing.Point(0, 0);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(714, 536);
+            this.groupBox3.Size = new System.Drawing.Size(714, 534);
             this.groupBox3.TabIndex = 0;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "config.xml file";
@@ -8141,7 +8141,7 @@
             this.PanelGrpOpt_Pnl.Location = new System.Drawing.Point(3, 19);
             this.PanelGrpOpt_Pnl.Name = "PanelGrpOpt_Pnl";
             this.PanelGrpOpt_Pnl.Padding = new System.Windows.Forms.Padding(0, 0, 0, 10);
-            this.PanelGrpOpt_Pnl.Size = new System.Drawing.Size(708, 514);
+            this.PanelGrpOpt_Pnl.Size = new System.Drawing.Size(708, 512);
             this.PanelGrpOpt_Pnl.TabIndex = 16;
             // 
             // SearchEngine_Opt_Cbx
@@ -8630,7 +8630,7 @@
             // panel42
             // 
             this.panel42.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel42.Location = new System.Drawing.Point(0, 536);
+            this.panel42.Location = new System.Drawing.Point(0, 534);
             this.panel42.Name = "panel42";
             this.panel42.Size = new System.Drawing.Size(714, 8);
             this.panel42.TabIndex = 18;
@@ -8640,7 +8640,7 @@
             this.panel27.Controls.Add(this.SaveConfig_Opt_Btn);
             this.panel27.Controls.Add(this.ResetConfig_Btn);
             this.panel27.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel27.Location = new System.Drawing.Point(0, 544);
+            this.panel27.Location = new System.Drawing.Point(0, 542);
             this.panel27.Name = "panel27";
             this.panel27.Size = new System.Drawing.Size(714, 33);
             this.panel27.TabIndex = 17;
@@ -8687,7 +8687,7 @@
             // 
             this.panel24.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(30)))), ((int)(((byte)(35)))));
             this.panel24.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel24.Location = new System.Drawing.Point(10, 587);
+            this.panel24.Location = new System.Drawing.Point(10, 585);
             this.panel24.Name = "panel24";
             this.panel24.Size = new System.Drawing.Size(1306, 10);
             this.panel24.TabIndex = 23;
@@ -8707,7 +8707,7 @@
             this.panel22.Dock = System.Windows.Forms.DockStyle.Right;
             this.panel22.Location = new System.Drawing.Point(1316, 0);
             this.panel22.Name = "panel22";
-            this.panel22.Size = new System.Drawing.Size(10, 597);
+            this.panel22.Size = new System.Drawing.Size(10, 595);
             this.panel22.TabIndex = 21;
             // 
             // panel21
@@ -8716,7 +8716,7 @@
             this.panel21.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel21.Location = new System.Drawing.Point(0, 0);
             this.panel21.Name = "panel21";
-            this.panel21.Size = new System.Drawing.Size(10, 597);
+            this.panel21.Size = new System.Drawing.Size(10, 595);
             this.panel21.TabIndex = 20;
             // 
             // Main_Frm
